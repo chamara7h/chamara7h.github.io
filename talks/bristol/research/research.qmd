@@ -28,7 +28,7 @@ format:
 ##  {#cover .cover-slide background-image="assets/cover.png" background-size="100% 100%"}
 
 <div class="session-label">Forecasting: Research session</div>
-<div class="research-cover-content"><h1>Estimating censored demand<br><span>in family planning supply chains</span></h1><p class="paper-subtitle">Forecast accuracy, inventory implications, and public health outcomes</p><p class="presenter">Harsha Halgamuwe Hewage</p><p class="coauthors">Joint work with Bahman Rostami-Tabar, Aris Syntetos, Federico Liberatore and Glenn R. Milano</p><p class="presentation-date">07 December 2026</p></div>
+<div class="research-cover-content"><h1>Estimating censored demand<br><span>in family planning supply chains</span></h1><p class="paper-subtitle">Forecast accuracy, inventory implications, and public health outcomes</p><p class="presenter">Harsha Halgamuwe Hewage</p><p class="coauthors">Joint work with Bahman Rostami-Tabar, Aris Syntetos, Federico Liberatore and Glenn R. Milano</p><p class="presentation-date">1 December 2026</p></div>
 
 ##  {#headlines .news-slide}
 
@@ -150,9 +150,9 @@ Bangladesh: [Malay Mail / AFP, 13 May 2026](https://www.malaymail.com/news/world
 
 ~~~{=html}
 <ol class="programme-rows question-rows">
-<li><h3>Modelling uncertainty</h3><p>When a clinic runs out of stock, how reliably can we estimate the demand we never saw?</p></li>
-<li class="fragment"><h3>Human judgement and AI</h3><p>Can an AI assistant help planners investigate an unexpected forecast and decide when to override it?</p></li>
-<li class="fragment"><h3>Evaluating decisions</h3><p>Over repeated orders, which approaches keep medicines available, how much stock do they require, and which clinics still run short?</p></li>
+<li><h3><span class="question-number">01</span>Forecasting and allocation</h3><p>When does better forecast accuracy help clinics avoid stockouts or hold less inventory, given limits on funding, capacity and supply?</p></li>
+<li class="fragment"><h3><span class="question-number">02</span>Human-AI decision making</h3><p>Which tasks should AI perform, and when should people review, override or decide?</p></li>
+<li class="fragment"><h3><span class="question-number">03</span>Evaluation and governance</h3><p>How do we assess reliability, accountability and benefits across the people served?</p></li>
 </ol>
 ~~~
 

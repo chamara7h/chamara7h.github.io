@@ -1,0 +1,29 @@
+experiment,model,q90_skill
+Numerical,TCKF,0.000
+Numerical,Censored Linear Regression,-4.136
+Numerical,Censored ARIMA,-4.065
+Numerical,Censored Mean,-2.628
+Numerical,Linear Regression,-4.502
+Numerical,ETS,-4.523
+Numerical,Syntetos-Boylan Approx,-4.226
+Numerical,ARIMA,-5.357
+Numerical,TimeGPT,-6.662
+Numerical,LightGBM,-5.380
+Numerical,Mean,-5.118
+Numerical,Naive,-5.851
+Numerical,Censored TimeGPT,-15.199
+Numerical,Censored LightGBM,-45.753
+Empirical,TCKF,0.000
+Empirical,ETS,-4.286
+Empirical,Mean,-3.738
+Empirical,Censored Mean,-3.902
+Empirical,Syntetos-Boylan Approx,-4.434
+Empirical,TimeGPT,-8.818
+Empirical,Censored LightGBM,-4.348
+Empirical,Censored TimeGPT,-8.406
+Empirical,ARIMA,-5.141
+Empirical,LightGBM,-4.114
+Empirical,Censored ARIMA,-5.781
+Empirical,Naive,-4.853
+Empirical,Linear Regression,-6.731
+Empirical,Censored Linear Regression,-7.221

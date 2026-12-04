@@ -444,3 +444,5 @@ html.print-pdf .reveal .empirical-policy-summary,html.print-pdf .reveal .empiric
 .reveal #bristol-plan .bristol-plan-table tbody th { color: #285e91; }
 
 .reveal #bristol-plan tbody tr:first-child td { font-weight: 600; color: #212b49; }
+
+.reveal .question-rows .question-number { display: block; margin-bottom: 5px; font-size: 0.72em; color: #526679; }
