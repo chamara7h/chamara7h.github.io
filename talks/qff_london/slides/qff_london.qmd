@@ -808,7 +808,7 @@ lm <- matrix(c(
 layout(lm, widths = c(1,1), heights = c(1,1))
 
 # 3) Plot margins & font
-par(mar = c(3, 3, 2, 1), oma = c(0, 0, 0, 0), family = "Assistant", cex = 2.25)
+par(mar = c(2, 2, 1, 1), oma = c(0, 0, 0, 0), family = "Assistant", cex = 1.5)
 
 
 # Top‐right: blank
