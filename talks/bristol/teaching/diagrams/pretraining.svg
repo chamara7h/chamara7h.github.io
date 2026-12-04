@@ -1,0 +1,16 @@
+<svg class="pretraining-flow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 295" role="img" aria-labelledby="pretrain-title pretrain-desc">
+<title id="pretrain-title">From pretraining to a new forecasting task</title>
+<desc id="pretrain-desc">Illustrative retail, electricity and transport datasets feed one training run. The resulting weights are saved. A target history goes through the saved model to produce a forecast.</desc>
+<defs><marker id="pt-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#2a6083" stroke-width="1.6"/></marker></defs>
+<g font-family="Inter,Arial,sans-serif" font-size="24" fill="#212b49">
+<g class="fragment" data-fragment-index="1">
+<text x="10" y="40">Retail sales</text><text x="10" y="92">Electricity demand</text><text x="10" y="144">Passenger counts</text>
+<g fill="none" stroke="#2a6083" stroke-width="2.6" marker-end="url(#pt-tip)"><path d="M236 31 Q292 31 352 79"/><path d="M236 84H352"/><path d="M236 137 Q292 137 352 89"/><path d="M663 84H774"/></g>
+<rect x="374" y="45" width="267" height="79" rx="2" stroke="#212b49" stroke-width="2" fill="white"/><text x="508" y="94" text-anchor="middle" font-weight="600">Pretrain one model</text>
+<rect x="797" y="45" width="296" height="79" rx="2" stroke="#212b49" stroke-width="2" fill="white"/><text x="945" y="94" text-anchor="middle" font-weight="600">Save its weights</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<text x="10" y="243">New series’ history</text><g fill="none" stroke="#2a6083" stroke-width="2.6" marker-end="url(#pt-tip)"><path d="M241 234H352"/><path d="M945 132V159H508V185"/><path d="M663 234H774"/></g>
+<rect x="374" y="195" width="267" height="79" rx="2" stroke="#212b49" stroke-width="2" fill="white"/><text x="508" y="244" text-anchor="middle" font-weight="600">Use the saved model</text>
+<text x="803" y="243" font-weight="600">Forecast the next months</text></g>
+</g></svg>
