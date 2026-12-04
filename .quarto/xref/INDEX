@@ -251,5 +251,14 @@
   },
   "talks/isf_2026/slides/isf_2026.qmd": {
     "isf_2026.html": "3cccaa92"
+  },
+  "talks/bristol/index.qmd": {
+    "index.html": "2ca4c52c"
+  },
+  "talks/bristol/research/research.qmd": {
+    "research.html": "113380cf"
+  },
+  "talks/bristol/teaching/teaching.qmd": {
+    "teaching.html": "956732ae"
   }
 }

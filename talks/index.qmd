@@ -2,6 +2,7 @@
 pagetitle: "Talks"
 listing: 
   contents: 
+    - "bristol/index.qmd"
     - "dl4sg_seminar/*.qmd"
     - "qff_london/*.qmd"
     - "euro_leeds/*.qmd"

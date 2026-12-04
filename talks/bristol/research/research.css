@@ -1,0 +1,446 @@
+/* The Glasgow teaching theme is kept in lesson.css. Research-specific layouts follow. */
+:root{--gold:#ffc000;--teal:#007d77}
+.reveal a{color:#2a6083;text-decoration:underline;text-underline-offset:3px}
+.reveal .slides section.slide{overflow:visible}
+.reveal h2{font-size:48px;margin-bottom:26px}
+.reveal aside,.reveal .aside{position:absolute;bottom:25px;left:43px;right:43px;font:400 17px/1.32 Inter,Arial,sans-serif;color:var(--muted);box-shadow:none;border:0;background:none}
+.reveal aside p,.reveal .aside p{font:inherit;margin:0}
+.reveal .slides section.slide aside:not(.notes){position:absolute!important;bottom:25px!important;top:auto!important;left:43px!important;right:43px!important;width:auto!important;font:400 17px/1.32 Inter,Arial,sans-serif!important;box-shadow:none!important}
+.reveal .slides section.slide aside:not(.notes) p{font:inherit!important;margin:0!important;line-height:1.32!important}
+.reveal .takeaway{font-size:29px;font-weight:600;color:var(--navy);margin-top:24px;border-left:4px solid var(--orange);padding:4px 0 4px 19px}
+.reveal .cover-logos{position:absolute;top:31px;left:43px;right:43px;height:86px;display:flex;align-items:center;gap:27px}
+.reveal .cover-logos img{height:80px;width:auto;object-fit:contain;max-width:190px}
+.reveal .cover-logos img:nth-child(2){width:185px;height:85px}
+.reveal .cover-logos img:last-child{width:147px;height:70px}
+.reveal .logo-space{flex:1}
+.reveal .cover-label{position:absolute;left:43px;top:129px;font-size:21px;font-weight:600;color:var(--navy)}
+.reveal .research-cover-content{position:absolute;top:222px;left:43px;right:43px}
+.reveal .research-cover-content h1{font:800 52px/1.17 Inter,Arial,sans-serif;letter-spacing:-.035em;color:white;margin:0 0 23px;text-align:left}
+.reveal .research-cover-content h1 span{color:var(--gold)}
+.reveal .research-cover-content .paper-subtitle{font-size:25px;color:white;margin:0 0 30px}
+.reveal .research-cover-content .presenter{font-size:29px;font-weight:600;color:white;margin:0 0 12px}
+.reveal .research-cover-content .coauthors{font-size:22px;color:#e1e7ef;margin:0;line-height:1.4}
+.reveal .research-cover-content .accepted{font-size:21px;color:var(--gold);margin-top:29px}
+.reveal .news-slide>h2{display:none}
+.reveal .news-collage{width:100%;height:600px;object-fit:contain}
+.reveal .agenda{margin-top:53px}
+.reveal .agenda p{font-size:31px;margin-bottom:32px}
+.reveal .dark-slide h2,.reveal .dark-slide p{color:white}
+.reveal .dark-slide .big-stat{font-size:106px;font-weight:800;color:var(--gold);letter-spacing:-.04em;margin:22px 0 0}
+.reveal .dark-slide .stat-description{font-size:33px;line-height:1.35;margin:0 0 39px}
+.reveal .stat-period{font-size:23px;color:#dce1ec}
+.reveal .dark-slide .fragment p{font-size:29px;max-width:1060px}
+.reveal .dark-slide aside,.reveal .dark-slide aside a,.reveal .dark-slide .aside,.reveal .dark-slide .aside a,.reveal .dark-slide .aside p{color:#dae1ef}
+.reveal .eyebrow{font-size:23px;color:var(--orange);font-weight:600;margin-top:40px}
+.reveal .field-reflection{font-size:41px;line-height:1.35;color:var(--navy);max-width:1080px;border-left:5px solid var(--orange);padding:8px 0 8px 28px;margin:21px 0}
+.reveal .field-reflection p{font:inherit;margin:0}
+.reveal .reflection-source{font-size:22px;color:var(--muted);margin-left:33px}
+.reveal #practice .takeaway{margin-top:37px;font-size:29px;border:0;padding-left:0}
+.reveal .regime-chart{height:330px;width:100%;object-fit:contain;margin-top:36px}
+.reveal .regime-interpretation{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.reveal .regime-interpretation p{font-size:27px;font-weight:600;padding:0 12px}
+.reveal .research-question{font-size:40px;line-height:1.3;margin:35px 0 43px;color:var(--navy);font-weight:600}
+.reveal .feedback-flow{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:27px 0;border-top:1px solid #c5cdd2;border-bottom:1px solid #c5cdd2;margin-bottom:35px;font-size:28px}
+.reveal .feedback-flow b,.reveal .health-path b{font-weight:400;color:var(--orange);font-size:38px}
+.reveal .feedback-flow>p,.reveal .health-path>p{display:contents}
+.reveal #gap>.fragment{max-width:1110px}
+.reveal #method h2{font-size:44px}
+.reveal .subheading{font-size:27px}
+.reveal .method-flow{display:grid;grid-template-columns:1fr 40px 1.25fr 40px 1fr;gap:20px;align-items:center;margin:44px 0 30px}
+.reveal .method-flow h3{font-size:28px;line-height:1.25}
+.reveal .method-flow p{font-size:24px}
+.reveal .step-no{display:block;font-size:23px;color:var(--orange);font-weight:600;margin-bottom:17px}
+.reveal .method-arrow{font-size:39px;color:var(--orange)}
+.reveal .method-branches>div{padding:15px 0;border-bottom:1px solid #c5cdd2}
+.reveal .method-branches>div:first-child{border-top:1px solid #c5cdd2}
+.reveal .method-branches strong{display:block;font-size:25px;color:var(--navy);margin-bottom:6px}
+.reveal .method-branches span{font-size:23px}
+.reveal .method-branches::before{content:"02";display:block;color:var(--orange);font-size:23px;font-weight:600;margin-bottom:5px}
+.reveal .equation-layout{display:grid;grid-template-columns:1.06fr 1fr;gap:34px;align-items:center;margin-top:20px}
+.reveal .truncation-chart{width:100%;height:325px;object-fit:contain}
+.reveal .equation-layout p{font-size:25px;line-height:1.4}
+.reveal .equation-layout .answer{color:var(--teal);font-size:26px;font-weight:600}
+.reveal .equation-line{font-size:26px;margin-top:17px}
+.reveal .equation-line p{font-size:26px}
+.reveal .evaluation-grid{display:grid;grid-template-columns:1fr 1fr;gap:58px;margin:40px 0 32px}
+.reveal .evaluation-grid>div+div{border-left:1px solid #c5cdd2;padding-left:43px}
+.reveal .evaluation-grid h3{font-size:29px}
+.reveal .evaluation-grid p{font-size:26px}
+.reveal .data-number{font-size:65px!important;font-weight:800;color:var(--navy);margin:21px 0!important;letter-spacing:-.035em}
+.reveal .data-number span{display:block;font-size:24px;font-weight:400;letter-spacing:0}
+.reveal .evaluation-bottom{border-top:2px solid var(--orange);padding-top:9px}
+.reveal .evaluation-bottom p{font-size:25px;margin:13px 0}
+.reveal .forecast-chart{height:390px;width:100%;object-fit:contain}
+.reveal #forecast-results .takeaway{font-size:28px;margin-top:20px}
+.reveal .inventory-chart{height:420px;width:100%;object-fit:contain}
+.reveal #inventory .takeaway{margin-top:8px}
+.reveal .health-path{display:flex;align-items:center;justify-content:space-between;font-size:28px;font-weight:600;margin:31px 0 24px;color:var(--navy)}
+.reveal .compact-table{margin:20px 0 0;font-size:25px}
+.reveal .compact-table td,.reveal .compact-table th{padding:13px 12px}
+.reveal #health .takeaway{font-size:27px;margin-top:22px}
+.reveal .limits-table{font-size:27px;margin-top:32px}
+.reveal .limits-table th:first-child{width:47%}
+.reveal .limits-table td,.reveal .limits-table th{padding:18px 12px}
+.reveal .contribution-list{margin-top:31px}
+.reveal .contribution-list>div{display:flex;align-items:baseline;gap:25px;margin-bottom:23px}
+.reveal .contribution-list span{font-size:26px;color:var(--orange);font-weight:600}
+.reveal .contribution-list p{font-size:29px;margin:0}
+.reveal .next-line{font-size:25px;border-top:1px solid #c5cdd2;padding-top:22px;margin-top:31px}
+.reveal .closing-thought{font-size:38px;font-weight:800;color:var(--navy);margin-top:27px}
+.reveal .backup-label{font-size:22px;color:var(--orange);margin:0 0 18px}
+.reveal .appendix>p:has(math){font-size:29px;margin:24px 0}
+.reveal .backup-pair{display:grid;grid-template-columns:1.1fr 1fr;gap:46px;margin-top:38px}
+.reveal .backup-pair p{font-size:25px}
+.reveal .backup-chart{height:410px;width:100%;object-fit:contain}
+.reveal .full-forecast-chart{height:470px;width:100%;object-fit:contain;margin-top:14px}
+.reveal .backup-table{font-size:23px;margin-top:35px}
+.reveal .backup-table td,.reveal .backup-table th{padding:14px 9px}
+.reveal .backup-table tr:nth-child(4) td{border-top:2px solid var(--orange)}
+.reveal .leadtime-chart{height:470px;width:100%;object-fit:contain}
+.reveal .reference-list p{font-size:22px;line-height:1.4;margin:0 0 20px}
+.reveal .end-logos{display:flex;align-items:center;gap:35px;margin-top:27px}
+.reveal .end-logos img{height:65px;max-width:170px;object-fit:contain}
+.reveal .slide-number{right:14px;bottom:8px;font-size:14px}
+@media print{.reveal .slide-number{display:none!important}.reveal .slides section.slide{overflow:visible!important;padding:27px 43px 32px!important;box-sizing:border-box!important}.reveal .fragment{opacity:1!important;visibility:visible!important}}
+html.print-pdf body .reveal .slides .pdf-page section.slide{padding:27px 43px 32px!important;box-sizing:border-box!important}
+
+/* Revision: align with the rendered defence and WP3 slides. */
+.reveal h2{font-size:44px;letter-spacing:-.025em;margin-bottom:36px}
+.reveal .cover-logos{top:35px;left:59px;right:auto;height:65px;gap:15px}
+.reveal .cover-logos img{height:54px!important;max-width:none;width:auto!important}
+.reveal .cover-logos img:nth-child(2){height:55px!important;width:120px!important}
+.reveal .cover-logos img:last-child{height:50px!important;width:auto!important}
+.reveal .research-cover-content{top:205px;left:59px;right:43px}
+.reveal .research-cover-content h1{font-size:52px;font-weight:800;line-height:1.13;color:white;margin-bottom:25px}
+.reveal .research-cover-content .paper-subtitle{color:var(--gold);font-size:32px;line-height:1.25;font-weight:600;max-width:1135px;margin-bottom:26px}
+.reveal .research-cover-content .presenter{font-size:27px;margin-bottom:16px}
+.reveal .research-cover-content .coauthors{font-size:22px;white-space:nowrap}
+.reveal .research-cover-content .presentation-date{font-size:23px;color:#d2d7e2;margin:23px 0 0}
+.reveal .research-cover-content .accepted{font-size:19px;color:#d2d7e2;margin-top:18px}
+.reveal .defence-stats>h2{display:none}
+.reveal .slides section.defence-stats{padding-top:135px!important}
+.reveal .defence-stats>p{font-size:35px;line-height:1.38;margin-bottom:34px;color:white;max-width:1175px}
+.reveal .defence-stats .bigger{font-size:81px;line-height:1.08;font-weight:800;color:var(--gold)}
+.reveal .defence-stats>.fragment{font-size:35px}
+.reveal .defence-practice h2{margin-bottom:65px}
+.reveal .planning-reflection{margin-bottom:55px}
+.reveal .planning-reflection>p{font-size:33px;line-height:1.42;margin-bottom:22px;color:var(--navy)}
+.reveal .planning-reflection>.reflection-source{font-size:21px;font-style:italic;color:var(--muted);margin:0}
+.reveal .series-stack{margin-top:17px}
+.reveal .series-stack img{height:500px;width:100%;object-fit:contain}
+.reveal .takeaway,.reveal .feedback-flow{border:0;padding-left:0}
+.reveal .feedback-flow{margin-top:20px;margin-bottom:34px}
+.reveal .method-name{font-size:28px;color:var(--navy);font-weight:600;margin-top:0}
+.reveal .method-intro{font-size:27px;margin:27px 0}
+.reveal .update-rows{margin:36px 0 31px}
+.reveal .update-rows p,.reveal .policy-rows p{display:grid;grid-template-columns:290px 1fr;gap:20px;font-size:27px;line-height:1.35;margin:0 0 28px}
+.reveal .update-rows strong,.reveal .policy-rows strong{color:var(--navy)}
+.reveal .method-finish p{font-size:26px;margin:12px 0}
+.reveal .evaluation-grid{margin-top:54px;margin-bottom:30px;gap:65px}
+.reveal .evaluation-grid>div+div{border:0;padding-left:0}
+.reveal .evaluation-grid h3{font-size:31px;margin-bottom:23px}
+.reveal .evaluation-grid p{font-size:27px;line-height:1.45;margin-bottom:23px}
+.reveal .evaluation-detail{font-size:27px;margin:21px 0}
+.reveal .paper-figure-slide h2{margin-bottom:21px}
+.reveal .paper-figure-slide>p:has(img){margin:0}
+.reveal .nemenyi-figure{width:100%;height:410px;object-fit:contain}
+.reveal .axis-description{font-size:21px;text-align:center;color:var(--muted);margin:0 0 16px}
+.reveal .finding{font-size:28px;color:var(--navy);font-weight:600;margin:24px 0 0}
+.reveal .inventory-paper-figure{width:100%;height:465px;object-fit:contain}
+.reveal .leadtime-paper-figure{width:100%;height:460px;object-fit:contain}
+.reveal .policy-rows{margin:47px 0 38px}
+.reveal .policy-rule{font-size:28px;color:var(--navy);max-width:1080px}
+.reveal .limits-table td,.reveal .limits-table th{border:0;padding:18px 12px}
+.reveal .next-line{border:0;padding-top:8px}
+.reveal .contribution-list span{color:var(--navy)}
+.reveal .closing-thought{font-size:38px}
+.reveal #method h2{font-size:43px}
+html.print-pdf body .reveal .slides .pdf-page section.defence-stats{padding-top:135px!important}
+
+/* Glasgow research session. Keep the defence cover, typescale and navy/gold palette. */
+.reveal .session-label{position:absolute;left:60px;top:54px;font-size:25px;font-weight:600;color:#212b49}
+.reveal .session-label span{color:#79838a;padding:0 6px}
+.reveal .research-cover-content h1{font-size:55px}
+.reveal .research-cover-content .paper-subtitle{font-size:27px;color:#fff;font-weight:400}
+.reveal .agenda{max-width:1100px;margin-top:48px}
+.reveal .agenda p{display:flex;gap:26px;align-items:center;margin:0;padding:20px 0;font-size:31px}
+.reveal .agenda p+p{border-top:1px solid #c4cbd1}
+.reveal .agenda p span{color:#267279;font-size:23px;min-width:38px}
+.reveal .news-collage{height:570px}
+.reveal #why .aside,.reveal #why aside,.reveal #why aside a,.reveal #why .aside a{color:#e3edf2}
+.reveal .slides section#why.defence-stats{padding-top:80px!important}
+.reveal #why.defence-stats>p{margin-bottom:25px;font-size:33px;line-height:1.27}
+.reveal .field-quotes{display:grid;gap:44px;margin-top:58px;max-width:1090px}
+.reveal .field-quotes blockquote{display:block;margin:0;padding:0;width:auto;text-align:left;border:0;box-shadow:none;background:transparent}
+.reveal .field-quotes p{font-size:34px;font-weight:400;line-height:1.4;color:#212b49;margin:0 0 15px}
+.reveal .field-quotes footer{position:static;font:400 italic 21px/1.4 Inter,Arial,sans-serif;color:#536472}
+.reveal #regimes>svg{display:block;width:100%;max-height:405px;margin:0}
+.reveal .regime-definitions{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:17px}
+.reveal .regime-definitions p{margin:0;font-size:23px;line-height:1.28}
+.reveal .regime-definitions b{display:block;margin-bottom:6px;color:#08665f}
+.reveal .regime-definitions p:nth-child(2) b{color:#865014}.reveal .regime-definitions p:nth-child(3) b{color:#744574}
+.reveal #question h2{color:#e7eaf0;font-size:30px;margin-top:76px}
+.reveal #question .big-question{font-size:46px;font-weight:600;color:#fff;line-height:1.28;max-width:1150px;margin-top:36px;letter-spacing:-.028em}
+.reveal #question .big-question em{font-style:normal;color:#ffc000}
+.reveal .framework-grid{max-width:1145px}
+.reveal .frame-sources{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:9px 0 25px;border-bottom:2px solid #526b77}
+.reveal .frame-sources h3,.reveal .framework-step h3{font-size:25px;margin:0 0 6px}
+.reveal .frame-sources h3{color:#006e68}
+.reveal .frame-sources p,.reveal .framework-step p{font-size:23px;margin:0;line-height:1.3}
+.reveal .framework-step{display:grid;grid-template-columns:44px 265px 1fr;align-items:baseline;gap:13px;padding:20px 0;border-bottom:1px solid #cdd5d9}
+.reveal .framework-step span,.reveal .contrib-list span{color:#267279;font-size:22px;font-weight:600}
+.reveal .sublead{font-size:27px;line-height:1.35;margin:12px 0 31px}
+.reveal .filter-rows{margin:24px 0}
+.reveal .filter-rows>div{display:grid;grid-template-columns:280px 1fr;gap:24px;padding:20px 0;border-top:1px solid #bdc9ca;font-size:27px;line-height:1.32}
+.reveal .filter-rows b{color:#006e68}.reveal .filter-rows>div:nth-child(2) b{color:#865014}.reveal .filter-rows>div:nth-child(3) b{color:#744574}
+.reveal .learning-line,.reveal .scope-line{font-size:25px;line-height:1.35;color:#212b49;max-width:1140px;margin:24px 0 0}
+.reveal .curve-build{display:grid;grid-template-columns:1.2fr 1fr;gap:35px;align-items:center;margin-top:60px}
+.reveal .curve-build svg{width:100%;display:block}
+.reveal .curve-build p{font-size:26px;margin:0 0 28px;line-height:1.35}
+.reveal .teal{color:#006e68}.reveal .ochre{color:#965005}.reveal .plum{color:#794878}
+.reveal .eval-pair,.reveal .policy-duo,.reveal .rank-pair,.reveal .num-duo,.reveal .health-duo{display:grid;grid-template-columns:1fr 1fr;gap:46px}
+.reveal .eval-pair{margin:45px 0 32px}
+.reveal .eval-pair h3,.reveal .policy-duo h3,.reveal .rank-pair h3,.reveal .health-duo h3,.reveal .appendix-nav h3{font-size:27px;color:#006e68;margin:0 0 17px}
+.reveal .eval-pair strong{font-size:35px;color:#212b49}
+.reveal .eval-pair p,.reveal .policy-duo p{font-size:26px;line-height:1.4;margin:18px 0}
+.reveal .rank-pair,.reveal .health-duo{gap:33px}
+.reveal .rank-pair h3,.reveal .health-duo h3{margin:0 0 10px}
+.reveal .rank-pair img{width:100%;height:397px;object-fit:contain;object-position:left top;display:block;margin:0}
+.reveal .chart-caption{color:#495866;font-size:21px;line-height:1.37;margin:19px 0 0}
+.reveal .policy-duo{margin:35px 0 20px}.reveal .policy-duo>div,.reveal .eval-pair>div{border-top:2px solid #617d83;padding-top:17px}
+.reveal .policy-duo .worked{color:#006e68;font-size:24px;font-weight:600}
+.reveal .num-duo{gap:42px;margin-top:25px}
+.reveal .num-duo img{height:335px;width:100%;object-fit:contain;margin:0;clip-path:inset(0 0 0 0.65%)}
+.reveal .policy-table,.reveal .evidence-table{border-collapse:collapse;width:100%;font-size:25px;margin:26px 0}
+.reveal .policy-table th,.reveal .policy-table td,.reveal .evidence-table th,.reveal .evidence-table td{border:0;border-bottom:1px solid #c5ced1;padding:17px 10px;text-align:center;line-height:1.24}
+.reveal .policy-table th:first-child,.reveal .evidence-table th,.reveal .evidence-table td{text-align:left}
+.reveal .policy-table thead th{color:#3b5360;font-size:23px}
+.reveal .policy-table .target-row{background:#e6f2ef;color:#065b54}
+.reveal .policy-table tbody td{font-variant-numeric:tabular-nums}
+.reveal .health-duo img{width:100%;height:290px;object-fit:contain;display:block;margin:0}
+.reveal .compact{font-size:24px;margin-bottom:25px}
+.reveal .method-key{display:flex;gap:31px;flex-wrap:wrap;align-items:center;margin-top:22px;font-size:21px;font-weight:600}
+.reveal .method-key span:last-child{color:#5c6871;font-weight:400}
+.reveal .evidence-table{table-layout:fixed;margin-top:58px}.reveal .evidence-table th{color:#006e68}.reveal .evidence-table td{padding:21px 22px 21px 0}
+.reveal .contrib-list{margin-top:53px}.reveal .contrib-list>div{display:grid;grid-template-columns:55px auto;gap:12px;align-items:baseline;border-top:1px solid #c4cdcf;padding:20px 0}
+.reveal .contrib-list p{font-size:29px;line-height:1.37;margin:0}
+.reveal #thanks h2{font-size:60px;margin:12px 0 28px}
+.reveal .thanks-grid{display:grid;grid-template-columns:3.5fr 1fr;gap:55px;align-items:center}
+.reveal .thanks-grid p{font-size:23px;line-height:1.32;margin:15px 0;color:#fff}
+.reveal .thanks-grid .thanks-paper{font-weight:600;color:#ffc000;font-size:29px}
+.reveal .thanks-grid .grant{color:#e1e8f0;font-size:21px}
+.reveal .thanks-grid .journal{margin-top:0}
+.reveal .thanks-grid a{font-size:21px;color:#ddeff4}
+.reveal .scan{text-align:center}.reveal .scan img{width:190px;height:190px;display:block;margin:0 auto 13px;background:#fff}
+.reveal .thanks-support{display:flex;align-items:center;gap:35px;margin-top:24px}
+.reveal .thanks-support img{height:62px;width:auto;object-fit:contain;margin:0}
+.reveal .thanks-support .wgss-mark{background:white;padding:6px 11px}
+.reveal .full-paper{height:445px;width:100%;object-fit:contain;display:block}
+.reveal .appendix-nav{display:grid;grid-template-columns:.95fr 1.1fr;gap:35px;margin-top:55px}
+.reveal .appendix-nav a{display:block;margin:17px 0;font-size:23px}
+.reveal a.back-home{position:absolute;right:45px;top:8px;font-size:14px}
+.reveal #backup-truncation>p{font-size:27px;line-height:1.45;margin:25px 0}
+@media print{html.print-pdf body .reveal .slides .pdf-page section#why.defence-stats{padding-top:80px!important}}
+/* Quantile policy slides */
+.reveal #question .big-question{max-width:1120px;margin:52px 0 30px;font-size:51px}
+.reveal #question .decision-question{max-width:1050px;color:#ffcf43;font-size:36px;line-height:1.35}
+.reveal .diagram-intro{font-size:25px;line-height:1.35;margin:0 0 24px;color:#37485a;max-width:1160px}
+.reveal .diagram-caption{color:#475968;font-size:22px;line-height:1.4;margin:20px 0 0}
+.reveal #method>svg,.reveal #evaluation>svg,.reveal #policies>svg,.reveal #numinventory>svg{width:100%;height:auto;display:block;margin:18px 0 25px}
+.reveal #method h2,.reveal #evaluation h2,.reveal #inventory h2,.reveal #health h2,.reveal #framework h2{font-size:44px}
+.reveal .study-matrix,.reveal .score-table,.reveal .stock-table,.reveal .skill-backup table{border-collapse:collapse;width:100%;margin:0;text-align:left}
+.reveal .study-matrix{table-layout:fixed;margin:16px 0 0}
+.reveal .study-matrix th,.reveal .study-matrix td,.reveal .score-table th,.reveal .score-table td,.reveal .stock-table th,.reveal .stock-table td{border:0;border-bottom:1px solid #c3ccd1;padding:13px 15px;vertical-align:top;line-height:1.26}
+.reveal .study-matrix thead th,.reveal .stock-table thead th,.reveal .score-table thead th{color:#23394a;border-bottom:2px solid #b18115}
+.reveal .study-matrix th:first-child{width:20%}
+.reveal .study-matrix td,.reveal .study-matrix th{font-size:22px}
+.reveal .study-matrix tbody th{color:#2b5961}
+.reveal .measure-strip{display:grid;grid-template-columns:1fr 1fr 1.65fr;gap:20px;margin:12px 0}
+.reveal .measure-strip span{font-size:22px;color:#445669}.reveal .measure-strip b{display:block;color:#212b49;margin-bottom:3px;font-size:21px}
+.reveal .score-columns,.reveal .health-focus,.reveal .skill-backup{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start}
+.reveal .score-columns,.reveal .health-focus{padding-top:22px;border-top:2px solid #bf8b12}
+.reveal .score-columns h3,.reveal .health-focus h3,.reveal .skill-backup h3{font-size:26px;color:#212b49;margin:0 0 14px}
+.reveal .score-columns p,.reveal .health-focus p{font-size:24px;line-height:1.38;margin:16px 0}
+.reveal .score-columns .diagram-caption,.reveal .health-focus .diagram-caption{font-size:21px}
+.reveal .loss-ex{display:grid;grid-template-columns:1fr 52px 44px;align-items:baseline;max-width:410px;padding:12px 0;border-bottom:1px solid #bbc7ce;font-size:23px}
+.reveal .loss-ex>b{color:#8b5409;font-size:31px;text-align:right}
+.reveal .loss-ex small{font-size:18px;color:#586a78;text-align:right}
+.reveal .score-table td,.reveal .score-table th{font-size:22px;text-align:right;padding:12px 8px;font-variant-numeric:tabular-nums}
+.reveal .score-table th:first-child{text-align:left}
+.reveal .score-table tbody tr:first-child,.reveal .stock-table .target-row{background:#fff3cd}
+.reveal .stock-table{margin:38px 0 28px;table-layout:fixed}
+.reveal .stock-table td,.reveal .stock-table th{font-size:25px;text-align:center;padding:19px 10px}
+.reveal .stock-table th:first-child{text-align:left}
+.reveal .health-focus{grid-template-columns:1.23fr 1fr;gap:45px;align-items:center}
+.reveal .health-focus img{display:block;width:100%;height:312px;object-fit:contain;margin:0}
+.reveal .health-focus .method-key{gap:17px;font-size:17px}
+.reveal .skill-backup{gap:50px}
+.reveal .skill-backup table th,.reveal .skill-backup table td{font-size:18px;line-height:1.13;padding:3px 5px;border:0;border-bottom:1px solid #d6dce0}
+.reveal .skill-backup table th:last-child,.reveal .skill-backup table td:last-child{text-align:right}
+.reveal .skill-backup tbody tr:first-child{background:#fff3cd}
+
+/* Aligned margins for the opening and plot-led research results. */
+.reveal .session-label{left:60px;top:56px}
+.reveal .research-cover-content{left:60px;right:60px;top:206px}
+.reveal .research-cover-content h1{margin:0 0 20px}
+.reveal .research-cover-content .paper-subtitle{margin:0 0 34px}
+.reveal .research-cover-content .presenter{margin:0 0 11px}
+.reveal .research-cover-content .coauthors{margin:0}
+.reveal .research-cover-content .presentation-date{margin:29px 0 0}
+.reveal #outline .agenda{margin:39px 0 0;max-width:1120px}
+.reveal #outline .agenda p{padding:17px 0;gap:28px;line-height:1.3}
+.reveal #outline .agenda p span,.reveal .rank-pair h3,.reveal .contrib-list span,.reveal .evidence-table th,.reveal .appendix-nav h3,.reveal .skill-backup h3{color:#285e91}
+.reveal #regimes>svg{display:block;width:100%;height:auto;max-height:542px;margin:3px 0 0}
+.reveal #question h2{margin-top:92px}
+.reveal #question .big-question{max-width:1080px;font-size:56px;margin:57px 0 0;line-height:1.23}
+.reveal .study-compare{table-layout:fixed;border-collapse:collapse;width:100%;margin:35px 0 0}
+.reveal .study-compare th,.reveal .study-compare td{padding:15px 19px 15px 0;border:0;border-bottom:1px solid #c9d2d9;font-size:24px;line-height:1.25;vertical-align:top;text-align:left}
+.reveal .study-compare thead th{font-weight:700;border-bottom:2px solid #7893a8;color:#192e48}
+.reveal .study-compare tbody th{font-size:22px;font-weight:600;color:#213448}
+.reveal #evaluation>svg{margin-top:36px}
+.reveal #equation h2,.reveal .slides section:has(.policy-frames) h2{margin-bottom:22px}
+.reveal .live-frames,.reveal .policy-frames{position:relative;width:100%;margin:16px auto 0}
+.reveal .live-frames{aspect-ratio:1180/486}
+.reveal .policy-frames{height:497px}
+.reveal .live-frames img,.reveal .policy-frames img{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;margin:0;background:#fff}
+.reveal img.print-frames{display:none}
+.reveal #coverage>svg{width:100%;max-height:445px;display:block}
+.reveal .design-rule{display:grid;grid-template-columns:1fr 1fr;gap:52px;margin:33px 0 25px}
+.reveal .design-rule h3{color:#285e91;font-size:26px;margin:0 0 8px}
+.reveal .design-rule p{font-size:23px;line-height:1.32;margin:0}
+.reveal .rule-list{width:100%;border-collapse:collapse;margin:0}
+.reveal .rule-list th,.reveal .rule-list td{border:0;border-bottom:1px solid #c6d0db;padding:15px 12px;text-align:left;line-height:1.3;font-size:24px}
+.reveal .rule-list th{width:28%}
+.reveal .rule-list .focus-rule{background:#e7eff6}
+.reveal img.original-result{display:block;width:100%;max-width:100%;height:493px;object-fit:contain;margin:18px 0 0}
+.reveal img.diag-full{height:520px}
+.reveal .appendix-nav{margin-top:34px}.reveal .appendix-nav a{font-size:22px;margin:15px 0}
+.reveal .four-targets td,.reveal .four-targets th{font-size:20px;padding:5px 8px}
+.reveal .slides section:is(#backup-method,#backup-gain,#backup-calibration,#backup-order)>p{font-size:25px;line-height:1.4;margin:25px 0}
+html.print-pdf .reveal .live-frames,html.print-pdf .reveal .policy-frames .quantiles-view{display:none!important}
+html.print-pdf .reveal img.print-frames{display:block;width:100%;height:490px;object-fit:contain;margin:12px 0}
+@media print{.reveal .live-frames,.reveal .policy-frames .quantiles-view{display:none!important}.reveal img.print-frames{display:block;width:100%;height:490px;object-fit:contain}}
+
+/* Clinic example and operational comparison. */
+@font-face{font-family:Inter;src:url('fonts/Inter-variable.ttf') format('truetype');font-style:normal;font-weight:100 399;font-display:swap}
+.reveal #why.defence-stats>p{font-family:Inter,Arial,sans-serif;font-weight:300}
+.reveal #why.defence-stats .bigger{font-weight:300}
+.reveal #regimes h2{margin-bottom:14px}
+.reveal #regimes>svg{width:82%;height:auto;max-height:405px;margin:0 auto 0 0;display:block}
+.reveal #regimes svg text{font-family:Inter,Arial,sans-serif}
+.reveal #regimes svg text[font-weight="700"]{font-weight:600}
+.reveal #regimes .on-plot-question{font-family:Inter,Arial,sans-serif;font-weight:600;font-size:31px;color:#1f3453;line-height:1.27;max-width:1120px;margin:20px 0 0;padding:0;border:0}
+.reveal #equation .live-frames{margin:14px 0 0}
+.reveal #equation img{object-position:left top}
+.reveal .method-opening{font-size:29px;line-height:1.22;margin:0 0 8px}
+.reveal .method-opening strong{color:#204b78}
+.reveal .method-explain{font-size:24px;line-height:1.36;margin:0 0 21px;color:#37485a}
+.reveal .study-compare thead td{border-bottom:2px solid #7893a8}
+.reveal .simulation-lines{display:block;margin:32px 0 20px 31px;max-width:1125px}
+.reveal .simulation-lines li{font-size:26px;line-height:1.38;margin:0 0 17px;padding-left:7px}
+.reveal .scope-note{font-size:22px;color:#4f6576;margin:23px 0 0}
+.reveal img.research-result{display:block;width:100%;height:545px;max-width:100%;max-height:none;object-fit:contain;margin:2px auto 0}
+.reveal #numinventory h2,.reveal #inventory h2,.reveal #health h2,.reveal #backup-service h2,.reveal #backup-unmet h2{margin-bottom:13px}
+.reveal .empirical-policy-summary{table-layout:fixed;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:20px 0 0}
+.reveal .empirical-policy-summary th,.reveal .empirical-policy-summary td{padding:6px 10px;border:0;line-height:1.24;font-size:22px;text-align:right}
+.reveal .empirical-policy-summary thead th{color:#30435c;font-size:20px;font-weight:600;border-bottom:2px solid #687e96;padding-bottom:12px}
+.reveal .empirical-policy-summary thead th:nth-child(-n+2),.reveal .empirical-policy-summary tbody th{text-align:left}
+.reveal .empirical-policy-summary th[scope="rowgroup"]{vertical-align:top;font-size:23px;font-weight:600;color:#253a55}
+.reveal .empirical-policy-summary tbody th[scope="row"]{font-size:21px;font-weight:400}
+.reveal .empirical-policy-summary .group-start>*{border-top:1px solid #c0cbd5}
+.reveal .method-t{color:#1757b5}.reveal .method-s{color:#994e0e}.reveal .method-p{color:#77458d}
+.reveal .access-chain{display:grid;grid-template-columns:1fr 40px 1.05fr;gap:25px;align-items:center;margin:45px 0 33px}
+.reveal .access-chain>div{padding-top:15px;border-top:2px solid #6687a4;align-self:start}
+.reveal .access-chain>span{color:#537792;font-size:41px}
+.reveal .access-chain h3{font-size:28px;color:#285e91;margin:0 0 12px}
+.reveal .access-chain p,.reveal .assumption-line,.reveal .assumption-example{font-size:26px;line-height:1.4;margin:0}
+.reveal .assumption-example{margin:25px 0 0;color:#1f4268}
+.reveal .interview-findings{margin-top:30px}
+.reveal .interview-findings th,.reveal .interview-findings td{font-size:24px;padding:18px 17px 18px 0;line-height:1.3}
+.reveal .by-topic{grid-template-columns:1fr 1fr 1fr;gap:33px;margin-top:43px}
+.reveal .by-topic h3{font-size:25px}
+.reveal .by-topic a{font-size:20px;line-height:1.3}
+.reveal #backup-access-equation>p{font-size:25px;line-height:1.4;margin:22px 0}
+
+html.print-pdf .reveal .empirical-policy-summary,html.print-pdf .reveal .empirical-policy-summary *{font-variant-numeric:normal!important;font-feature-settings:"tnum" 0}
+@media print{.reveal .empirical-policy-summary,.reveal .empirical-policy-summary *{font-variant-numeric:normal!important;font-feature-settings:"tnum" 0}}
+
+/* Monthly review and the three ways to set the stock target. */
+.reveal #inventory-design .simulation-lines{margin:20px 0 24px 28px}
+.reveal #inventory-design .simulation-lines li{font-size:24px;line-height:1.3;margin-bottom:12px}
+.reveal .inventory-rules{width:100%;table-layout:fixed;border-collapse:collapse;margin:0}
+.reveal .inventory-rules th,.reveal .inventory-rules td{padding:15px 22px 15px 0;text-align:left;vertical-align:top;font-size:23px;line-height:1.3;border:0;border-bottom:1px solid #bfcdd9}
+.reveal .inventory-rules thead th{color:#344b63;font-size:20px;font-weight:600;border-bottom:2px solid #748da6}
+.reveal .inventory-rules tbody th{color:#1d3451;font-weight:600}
+.reveal .slides .paper-policy-figure{display:block;width:calc(100% + 42px);max-width:none;height:auto;max-height:none;margin:44px 0 0 -21px}
+.reveal #inventory .paper-policy-figure,.reveal #unmet .paper-policy-figure{margin-top:10px}
+.reveal #health .paper-policy-figure{margin-top:14px}
+.reveal #health .access-source{font-size:23px;line-height:1.33;margin:9px 0 0;max-width:1194px;color:#253a4d}
+.reveal #health .calculator-credit{display:block;font-size:19px;margin-top:4px}
+.reveal #health .access-source a{color:#1e547d}
+.reveal #policies>svg{margin:45px 0 24px}
+.reveal .thanks-support{gap:32px;align-items:center}
+.reveal .thanks-support .cardiff-mark{height:79px}
+.reveal .thanks-support .dlsg-mark{height:74px}
+.reveal #unmet h2{font-size:44px;margin-bottom:13px}
+.reveal .stockout-prompt{margin:25px 0 26px;font-size:26px;max-width:970px}
+.reveal .month-examples{max-width:1110px}
+.reveal .month-example{display:grid;grid-template-columns:245px minmax(0,1fr) 145px;align-items:center;gap:20px;margin:15px 0;color:#23394e;font-size:23px}
+.reveal .month-strip{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}
+.reveal .month-strip i{display:block;aspect-ratio:1;background:#e3eaf0}
+.reveal .month-strip .out{background:#285e91}
+.reveal .month-key{font-size:18px;color:#516477;margin:13px 0 30px}
+.reveal .access-answer{max-width:1120px}
+.reveal .access-answer p{font-size:24px;line-height:1.35;margin:16px 0}
+.reveal .access-answer b{color:#1d4268;white-space:nowrap}
+
+.reveal #evidence .research-findings{display:grid;gap:30px;margin:35px 0 0 30px;max-width:1080px}
+.reveal #evidence .research-findings li{font-size:30px;line-height:1.4;padding-left:6px}
+.reveal #thanks .usaid-mark{height:74px;width:auto}
+
+
+.reveal #social-good h2{display:none}
+.reveal .programme-transition{position:absolute;inset:0 75px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.reveal #social-good .programme-question,.reveal #social-good .programme-question strong{color:var(--gold);font-size:54px;line-height:1.17;font-weight:700}
+.reveal #social-good .programme-question{max-width:1060px;margin:0 0 32px}
+.reveal #social-good .programme-bridge{max-width:1000px;font-size:28px;line-height:1.45;color:#f0f3f7;margin:0}
+.reveal ol.programme-rows,.reveal ol.phase-timeline{list-style:none;margin:35px 0 0;padding:0;display:block}
+.reveal .programme-rows li{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:28px;min-height:125px;box-sizing:border-box;border-bottom:1px solid #cad3da;padding:18px 0;margin:0}
+.reveal .programme-rows h3,.reveal .phase-timeline h3,.reveal .doctoral-track h3{font-size:28px;line-height:1.2;color:#285e91;margin:0;font-weight:600}
+.reveal .programme-rows p,.reveal .phase-timeline p,.reveal .doctoral-track p{font-size:26px;line-height:1.36;margin:0}
+.reveal .pilot-steps li{position:relative;padding-left:58px;border:0;min-height:135px}
+.reveal .pilot-steps li::before,.reveal .phase-timeline li::before{position:absolute;content:"";width:17px;height:17px;border:3px solid #285e91;border-radius:50%;background:#fff;box-sizing:border-box}
+.reveal .pilot-steps li::before{left:13px;top:calc(50% - 8.5px);z-index:1}
+.reveal .pilot-steps li:not(:last-child)::after{position:absolute;content:"";left:20.5px;top:50%;width:2px;height:100%;background:#9eb4c5}
+.reveal ol.phase-timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px}
+.reveal .phase-timeline li{position:relative;margin:0;padding:26px 24px 0 0}
+.reveal .phase-timeline li::before{top:0;left:0;z-index:1}
+.reveal .phase-timeline li:not(:last-child)::after{position:absolute;content:"";background:#9eb4c5;height:2px;top:7.5px;left:8px;width:100%}
+.reveal .phase-period{color:#506479;font-weight:600;font-size:22px;margin-bottom:12px}
+.reveal .phase-timeline h3{font-size:26px;margin-bottom:12px}
+.reveal .phase-timeline p,.reveal .doctoral-track p{font-size:23px}
+.reveal .doctoral-track{border-top:1px solid #bdcad5;margin:33px 0 0;padding:18px 0 0;display:grid;grid-template-columns:210px 1fr;gap:18px}
+.reveal .doctoral-track h3{font-size:24px}
+.reveal #bristol-plan h2{font-size:45px}
+
+/* The next step reveals its connecting line together with its marker. */
+.reveal .pilot-steps li:not(:last-child)::after { display: none; }
+.reveal #bristol-pilot .pilot-steps li + li::after {
+  content: ""; display: block; position: absolute; left: 20.5px;
+  top: -50%; width: 2px; height: 100%; background: #9eb4c5;
+}
+.reveal #bristol-plan .bristol-plan-table {
+  width: 100%; table-layout: fixed; border-collapse: collapse;
+  margin: 18px 0 0; font-size: 19px; line-height: 1.20;
+}
+.reveal #bristol-plan .bristol-plan-table :is(th, td) {
+  padding: 8px 8px; text-align: left; vertical-align: top;
+  border: 0; border-bottom: 1px solid #bdcad5;
+}
+.reveal #bristol-plan .bristol-plan-table thead th {
+  padding-top: 12px; padding-bottom: 14px; font-size: 23px;
+  background: #eef3f7; color: #212b49;
+}
+.reveal #bristol-plan .bristol-plan-table tbody th { color: #285e91; }
+
+.reveal #bristol-plan tbody tr:first-child td { font-weight: 600; color: #212b49; }

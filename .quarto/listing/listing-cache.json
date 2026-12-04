@@ -36,7 +36,9 @@
       "dhis2_webinar/*.qmd",
       "lomsac_2026/*.qmd",
       "dhis2_demo/*.qmd",
-      "jsi_session/*.qmd"
+      "jsi_session/*.qmd",
+      "bristol/index.qmd",
+      "isf_2026/*.qmd"
     ],
     "phd\\index.qmd": [
       "projects.yml",

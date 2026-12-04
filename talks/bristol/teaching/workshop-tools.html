@@ -1,0 +1,101 @@
+<script>
+// Local presentation helpers. No data leaves the browser.
+(() => {
+  const setup = () => {
+    document.querySelectorAll('.reveal-rows tbody tr').forEach(row => row.classList.add('fragment'));
+    document.querySelectorAll('.prompt-copy').forEach(block => {
+      const button = document.createElement('button');
+      button.className = 'copy-button';
+      button.type = 'button';
+      button.textContent = 'Copy prompt';
+      button.setAttribute('aria-label', 'Copy this prompt');
+      button.addEventListener('click', async event => {
+        event.stopPropagation();
+        const clone = block.cloneNode(true);
+        clone.querySelectorAll('button').forEach(e => e.remove());
+        const prompt = clone.textContent.trim();
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(prompt);
+          } else {
+            const field = document.createElement('textarea');
+            field.value = prompt;
+            field.style.position = 'fixed';
+            field.style.left = '-9999px';
+            document.body.appendChild(field);
+            field.select();
+            const copied = document.execCommand('copy');
+            field.remove();
+            if (!copied) throw new Error('Clipboard unavailable');
+          }
+          button.textContent = 'Copied';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(block.querySelector('p') || block);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          button.textContent = 'Selected: press Ctrl+C';
+        }
+        setTimeout(() => {button.textContent = 'Copy prompt';}, 3000);
+      });
+      block.appendChild(button);
+    });
+    const timers = [];
+    document.querySelectorAll('.activity-time[data-minutes], .activity-time[data-seconds]').forEach(container => {
+      const seconds = Math.round(container.dataset.seconds ? Number(container.dataset.seconds) : Number(container.dataset.minutes) * 60);
+      let remaining = seconds, endTime = 0, interval = null;
+      container.textContent = '';
+      const display = document.createElement('span');
+      display.className = 'timer-readout';
+      display.setAttribute('role', 'timer');
+      const start = document.createElement('button');
+      start.type = 'button'; start.className = 'timer-control'; start.textContent = 'Start';
+      const reset = document.createElement('button');
+      reset.type = 'button'; reset.className = 'timer-control'; reset.textContent = 'Reset';
+      const paint = () => {
+        display.textContent = remaining > 0 ? `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}` : 'Time to share';
+        display.classList.toggle('expired', remaining === 0);
+      };
+      const pause = () => {if(interval !== null){clearInterval(interval);interval=null;remaining=Math.max(0,Math.ceil((endTime-Date.now())/1000));paint();}start.textContent='Start';};
+      start.addEventListener('click', event => {
+        event.stopPropagation();
+        if(interval !== null){pause();return;}
+        if(remaining === 0) remaining=seconds;
+        endTime=Date.now()+remaining*1000;start.textContent='Pause';
+        interval=setInterval(()=>{remaining=Math.max(0,Math.ceil((endTime-Date.now())/1000));paint();if(remaining===0)pause();},200);
+      });
+      reset.addEventListener('click', event => {event.stopPropagation();pause();remaining=seconds;paint();});
+      const controls = document.createElement('span');
+      controls.className = 'timer-controls';
+      controls.id = container.closest('section').id + '-timer-controls';
+      controls.append(display, start, reset);
+      const visibility = document.createElement('button');
+      visibility.type = 'button';
+      visibility.className = 'timer-control timer-visibility';
+      visibility.textContent = 'Hide timer';
+      visibility.setAttribute('aria-controls', controls.id);
+      visibility.setAttribute('aria-expanded', 'true');
+      visibility.addEventListener('click', event => {
+        event.stopPropagation();
+        controls.hidden = !controls.hidden;
+        if (controls.hidden) pause();
+        visibility.textContent = controls.hidden ? 'Show timer' : 'Hide timer';
+        visibility.setAttribute('aria-expanded', String(!controls.hidden));
+      });
+      container.append(controls, visibility);paint();
+      timers.push({section:container.closest('section'),pause});
+    });
+    Reveal.on('slidechanged', event => timers.forEach(timer => {if(timer.section !== event.currentSlide) timer.pause();}));
+    document.querySelectorAll('button').forEach(button => button.addEventListener('keydown', event => {
+      if(event.key === ' ' || event.key === 'Enter') event.stopPropagation();
+    }));
+    Reveal.sync();
+  };
+  const awaitReveal = () => {
+    if(!window.Reveal){setTimeout(awaitReveal,40);return;}
+    if(Reveal.isReady()) setup(); else Reveal.on('ready',setup);
+  };
+  awaitReveal();
+})();
+</script>

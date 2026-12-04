@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Harsha Halgamuwe Hewage">
+
+<title>Estimating censored demand in family planning supply chains – Home</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-7c9e0f5d7ac7000f37e71a4f2e45b819.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="Estimating censored demand in family planning supply chains">
+<meta property="og:description" content="">
+<meta property="og:image" content="assets/news.png">
+<meta property="og:site_name" content="Home">
+<meta property="og:image:alt" content="Headlines on contraceptive shortages in Bangladesh, Kenya and Malta.">
+</head>
+
+<body class="nav-fixed wes-site quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-md " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Home</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about/index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../projects/index.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../lab/index.html"> 
+<span class="menu-text">Learning Lab</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../talks/index.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="mailto:hewagehrc@gmail.com"> 
+<span class="menu-text">Get in touch ↗</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        
+    <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="research.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Harsha Halgamuwe Hewage </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="cover" class="level2 cover-slide" data-background-image="assets/cover.png" data-background-size="100% 100%">
+<h2 class="cover-slide anchored" data-background-image="assets/cover.png" data-background-size="100% 100%" data-anchor-id="cover"></h2>
+<div class="session-label">
+Forecasting: Research session
+</div>
+<div class="research-cover-content">
+<h1>
+Estimating censored demand<br><span>in family planning supply chains</span>
+</h1>
+<p class="paper-subtitle">
+Forecast accuracy, inventory implications, and public health outcomes
+</p>
+<p class="presenter">
+Harsha Halgamuwe Hewage
+</p>
+<p class="coauthors">
+Joint work with Bahman Rostami-Tabar, Aris Syntetos, Federico Liberatore and Glenn R. Milano
+</p>
+<p class="presentation-date">
+1 December 2026
+</p>
+</div>
+</section>
+<section id="headlines" class="level2 news-slide page-columns page-full">
+<h2 class="news-slide anchored" data-anchor-id="headlines"></h2>
+<p><img src="assets/news.png" class="news-collage img-fluid" alt="Headlines on contraceptive shortages in Bangladesh, Kenya and Malta."></p>
+
+<div class="no-row-height column-margin column-container"><div class="margin-aside">
+<p>Bangladesh: <a href="https://www.malaymail.com/news/world/2026/05/13/poor-planning-fuels-bangladesh-contraceptive-crisis/219758">Malay Mail / AFP, 13 May 2026</a>   Kenya: <a href="https://beta.nation.co.ke/kenya/health/kenya-s-contraceptive-shelves-are-empty-the-pipeline-is-dry-and-time-is-running-out-5466444">Nation Africa, 21 May 2026</a>   Malta: <a href="https://timesofmalta.com/article/women-seek-alternatives-desogestrel-stock-runs.1127279">Times of Malta, 22 April 2026</a></p>
+</div></div></section>
+<section id="outline" class="level2">
+<h2 class="anchored" data-anchor-id="outline">What I’ll cover</h2>
+<div class="agenda"><p><span>01</span> Motivation and background</p><p><span>02</span> Our proposed approach and how we tested the forecasts</p><p><span>03</span> Inventory decisions and contraceptive access</p><p><span>04</span> My research questions for the next five years</p><p><span>05</span> How I’ll build the programme at Bristol</p></div>
+</section>
+<section id="why" class="level2 defence-stats dark-slide page-columns page-full" data-background-color="#212b49">
+<h2 class="defence-stats dark-slide anchored" data-background-color="#212b49" data-anchor-id="why"></h2>
+<p>
+An estimated <span class="bigger">121 million</span> unintended pregnancies occurred each year worldwide in 2015–2019.
+</p>
+<p class="fragment">
+Over <span class="bigger">60%</span> of those pregnancies ended in abortion.
+</p>
+<p class="fragment">
+An estimated <span class="bigger">45%</span> of all abortions were unsafe in 2010–2014.
+</p>
+
+<div class="no-row-height column-margin column-container"><div class="margin-aside">
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/32710833/">Bearak et al.&nbsp;(2020)</a>: pregnancy and abortion estimates, 2015–2019   <a href="https://www.who.int/news-room/detail/28-09-2017-worldwide-an-estimated-25-million-unsafe-abortions-occur-each-year">WHO and Guttmacher Institute (2017)</a>: abortion safety, 2010–2014</p>
+</div></div></section>
+<section id="practice" class="level2">
+<h2 class="anchored" data-anchor-id="practice">But the planning reality is messy</h2>
+<div class="field-quotes"><blockquote class="blockquote"><p>“Forecasting tools exist, but the last-mile planning reality is still Excel, paper forms, manual adjustments, and fragmented systems.”</p><footer>Ethiopia field visit and collaborator feedback</footer></blockquote><blockquote class="fragment blockquote"><p>“A tool can be ‘in use’, but only in a limited scope, during a project period, or in central sites, without scaling to the whole country.”</p><footer>DHIS2/HISP collaborator feedback</footer></blockquote></div>
+</section>
+<section id="regimes" class="level2">
+<h2 class="anchored" data-anchor-id="regimes">Fundamental problem</h2>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Recorded and true demand in a 24-month illustration. Three observations are explained on the plot." viewbox="0 0 1180 508" font-family="Inter,Arial,sans-serif">
+<title>
+Recorded and true demand in a 24-month illustration. Three observations are explained on the plot.
+</title>
+<text x="80.00" y="29.00" fill="#182d4d" text-anchor="start" font-size="22" font-weight="700">Demand (units)</text><line x1="692.00" y1="23.00" x2="741.00" y2="23.00" stroke="#182d4d" stroke-width="4"></line><text x="752.00" y="30.00" fill="#182d4d" text-anchor="start" font-size="19" font-weight="400">Recorded demand</text><g class="fragment" data-fragment-index="1"><line x1="954.00" y1="23.00" x2="1004.00" y2="23.00" stroke="#5485ac" stroke-width="3" stroke-dasharray="5 5"></line><text x="1014.00" y="30.00" fill="#182d4d" text-anchor="start" font-size="19" font-weight="400">True demand</text></g><g class="fragment" data-fragment-index="2"><rect x="381.76" y="72" width="85" height="368" fill="#faebd7"></rect></g><g class="fragment" data-fragment-index="3"><rect x="748.8399999999999" y="72" width="134" height="368" fill="#e0ebf7"></rect></g><line x1="80.00" y1="441.00" x2="1146.00" y2="441.00" stroke="#dce2e7" stroke-width="1"></line><text x="65.00" y="447.00" fill="#596b79" text-anchor="end" font-size="18" font-weight="400">0</text><line x1="80.00" y1="353.80" x2="1146.00" y2="353.80" stroke="#dce2e7" stroke-width="1"></line><text x="65.00" y="359.80" fill="#596b79" text-anchor="end" font-size="18" font-weight="400">40</text><line x1="80.00" y1="266.60" x2="1146.00" y2="266.60" stroke="#dce2e7" stroke-width="1"></line><text x="65.00" y="272.60" fill="#596b79" text-anchor="end" font-size="18" font-weight="400">80</text><line x1="80.00" y1="179.40" x2="1146.00" y2="179.40" stroke="#dce2e7" stroke-width="1"></line><text x="65.00" y="185.40" fill="#596b79" text-anchor="end" font-size="18" font-weight="400">120</text><line x1="80.00" y1="92.20" x2="1146.00" y2="92.20" stroke="#dce2e7" stroke-width="1"></line><text x="65.00" y="98.20" fill="#596b79" text-anchor="end" font-size="18" font-weight="400">160</text><line x1="80.00" y1="72.00" x2="80.00" y2="441.00" stroke="#596b79" stroke-width="1"></line><line x1="80.00" y1="441.00" x2="1146.00" y2="441.00" stroke="#596b79" stroke-width="1"></line><line x1="80.00" y1="441.00" x2="80.00" y2="449.00" stroke="#596b79" stroke-width="1"></line><text x="80.00" y="474.00" fill="#596b79" text-anchor="middle" font-size="19" font-weight="400">1</text><line x1="218.00" y1="441.00" x2="218.00" y2="449.00" stroke="#596b79" stroke-width="1"></line><text x="218.00" y="474.00" fill="#596b79" text-anchor="middle" font-size="19" font-weight="400">4</text><line x1="402.00" y1="441.00" x2="402.00" y2="449.00" stroke="#596b79" stroke-width="1"></line><text x="402.00" y="474.00" fill="#596b79" text-anchor="middle" font-size="19" font-weight="400">8</text><line x1="586.00" y1="441.00" x2="586.00" y2="449.00" stroke="#596b79" stroke-width="1"></line><text x="586.00" y="474.00" fill="#596b79" text-anchor="middle" font-size="19" font-weight="400">12</text><line x1="770.00" y1="441.00" x2="770.00" y2="449.00" stroke="#596b79" stroke-width="1"></line><text x="770.00" y="474.00" fill="#596b79" text-anchor="middle" font-size="19" font-weight="400">16</text><line x1="954.00" y1="441.00" x2="954.00" y2="449.00" stroke="#596b79" stroke-width="1"></line><text x="954.00" y="474.00" fill="#596b79" text-anchor="middle" font-size="19" font-weight="400">20</text><line x1="1138.00" y1="441.00" x2="1138.00" y2="449.00" stroke="#596b79" stroke-width="1"></line><text x="1138.00" y="474.00" fill="#596b79" text-anchor="middle" font-size="19" font-weight="400">24</text><text x="617.00" y="500.00" fill="#182d4d" text-anchor="middle" font-size="21" font-weight="700">Month</text><polyline points="80,257.9 126,242.6 172,225.2 218,236.1 264,212.1 310,194.7 356,181.6 402,288.4 448,277.5 494,203.4 540,209.9 586,196.8 632,181.6 678,164.1 724,148.9 770,441.0 816,441.0 862,441.0 908,138.0 954,118.4 1000,127.1 1046,146.7 1092,153.2 1138,135.8" fill="none" stroke="#182d4d" stroke-width="4.2"></polyline><g class="fragment" data-fragment-index="1"><polyline points="356,181.6 402,172.9 448,185.9 494,203.4" fill="none" stroke="#5485ac" stroke-width="3.5" stroke-dasharray="8 6"></polyline><polyline points="724,148.9 770,159.8 816,175.0 862,162.0 908,138.0" fill="none" stroke="#5485ac" stroke-width="3.5" stroke-dasharray="8 6"></polyline></g><g class="fragment" data-fragment-index="1"><polyline points="212.0,161.0 212.0,188.0 218.0,236.1" fill="none" stroke="#495968" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="218" cy="236.07999999999998" r="5" fill="#495968"></circle><rect x="99" y="77" width="241.5" height="76" fill="white"></rect><text x="104.00" y="100.00" fill="#495968" text-anchor="start" font-size="22" font-weight="700">Normal month</text><text x="104.00" y="125.00" fill="#182d4d" text-anchor="start" font-size="19" font-weight="400">Clients received what</text><text x="104.00" y="147.00" fill="#182d4d" text-anchor="start" font-size="19" font-weight="400">they requested.</text></g><g class="fragment" data-fragment-index="2"><polyline points="426.0,303.0 426.0,287.0 448.0,277.5" fill="none" stroke="#a54e15" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></polyline><polygon points="448,270.5 441,282.5 455,282.5" fill="#a54e15"></polygon><rect x="332" y="301" width="367.5" height="76" fill="white"></rect><text x="337.00" y="324.00" fill="#a54e15" text-anchor="start" font-size="22" font-weight="700">Stockout</text><text x="337.00" y="349.00" fill="#182d4d" text-anchor="start" font-size="19" font-weight="400">The clinic issued its last units.</text><text x="337.00" y="371.00" fill="#182d4d" text-anchor="start" font-size="19" font-weight="400">Demand was at least that high.</text></g><g class="fragment" data-fragment-index="3"><polyline points="893.0,371.0 859.0,392.0 816.0,441.0" fill="none" stroke="#2353a1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></polyline><rect x="810.5" y="435.5" width="11" height="11" fill="#2353a1"></rect><rect x="884" y="301" width="357.0" height="76" fill="white"></rect><text x="889.00" y="324.00" fill="#2353a1" text-anchor="start" font-size="22" font-weight="700">Service interruption</text><text x="889.00" y="349.00" fill="#182d4d" text-anchor="start" font-size="19" font-weight="400">The clinic recorded zero issues.</text><text x="889.00" y="371.00" fill="#182d4d" text-anchor="start" font-size="19" font-weight="400">Demand is unknown.</text></g>
+</svg>
+<p class="on-plot-question fragment" data-fragment-index="4">Can accounting for stockouts and service interruptions help clinics forecast demand and keep contraceptives available?</p>
+</section>
+<section id="method" class="level2">
+<h2 class="anchored" data-anchor-id="method">Our proposed method</h2>
+<p class="method-opening">
+<strong>Truncated Conformal Kalman Filter (TCKF)</strong>
+</p>
+<p class="method-explain">
+We use a Tobit Kalman filter to distinguish normal months, stockouts and service interruptions. Conformal prediction calibrates the forecast intervals.
+</p>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three updates in the Truncated Conformal Kalman Filter" viewbox="0 0 1180 349" font-family="Inter,Arial,sans-serif">
+<title>
+Three updates in the Truncated Conformal Kalman Filter
+</title>
+<text x="10.00" y="27.00" fill="#212b49" text-anchor="start" font-size="23" font-weight="700">Predict this month</text><text x="321.00" y="27.00" fill="#212b49" text-anchor="start" font-size="23" font-weight="700">What did the clinic record?</text><text x="830.00" y="27.00" fill="#212b49" text-anchor="start" font-size="23" font-weight="700">Forecast for next month</text><line x1="10.00" y1="43.00" x2="1170.00" y2="43.00" stroke="#7a95ad" stroke-width="2"></line><rect x="10" y="117" width="239" height="126" rx="5" fill="#f1f4f7" stroke="#bcc9d2" stroke-width="1.5"></rect><text x="26.00" y="149.00" fill="#212b49" text-anchor="start" font-size="22" font-weight="700">Forecast demand</text><polyline points="28.0,196.0 49.0,184.0 72.0,191.0 95.0,176.0 119.0,179.0 143.0,169.0 166.0,178.0 190.0,163.0 220.0,164.0" fill="none" stroke="#212b49" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline><text x="26.00" y="225.00" fill="#212b49" text-anchor="start" font-size="17" font-weight="400">Level, trend, seasonality</text><polyline points="249.0,180.0 280.0,180.0" fill="none" stroke="#627281" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="280.0,180.0 280.0,105.0 307.0,105.0" fill="none" stroke="#627281" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline><path d="M300,101 L307,105 L300,109" fill="none" stroke="#627281" stroke-width="1.8"></path><rect x="311" y="65" width="382" height="80" rx="5" fill="#fff" stroke="#b6c3ca" stroke-width="1.5"></rect><text x="327.00" y="88.00" fill="#212b49" text-anchor="start" font-size="21" font-weight="700">Normal month</text><text x="327.00" y="111.00" fill="#212b49" text-anchor="start" font-size="17" font-weight="400">Use the units issued.</text><text x="327.00" y="131.00" fill="#212b49" text-anchor="start" font-size="17" font-weight="400">The record measures demand.</text><polyline points="693.0,105.0 738.0,105.0 738.0,180.0" fill="none" stroke="#627281" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline><g class="fragment" data-fragment-index="1"><polyline points="280.0,180.0 280.0,200.0 307.0,200.0" fill="none" stroke="#627281" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline><path d="M300,196 L307,200 L300,204" fill="none" stroke="#627281" stroke-width="1.8"></path><rect x="311" y="160" width="382" height="80" rx="5" fill="#fff" stroke="#b6c3ca" stroke-width="1.5"></rect><text x="327.00" y="183.00" fill="#285e91" text-anchor="start" font-size="21" font-weight="700">Stockout</text><text x="327.00" y="206.00" fill="#212b49" text-anchor="start" font-size="17" font-weight="400">Use expected demand given</text><text x="327.00" y="226.00" fill="#212b49" text-anchor="start" font-size="17" font-weight="400">that demand reached the stock limit.</text><polyline points="693.0,200.0 738.0,200.0 738.0,180.0" fill="none" stroke="#627281" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline></g><g class="fragment" data-fragment-index="2"><polyline points="280.0,180.0 280.0,295.0 307.0,295.0" fill="none" stroke="#627281" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline><path d="M300,291 L307,295 L300,299" fill="none" stroke="#627281" stroke-width="1.8"></path><rect x="311" y="255" width="382" height="80" rx="5" fill="#fff" stroke="#b6c3ca" stroke-width="1.5"></rect><text x="327.00" y="278.00" fill="#536f86" text-anchor="start" font-size="21" font-weight="700">Service interruption</text><text x="327.00" y="301.00" fill="#212b49" text-anchor="start" font-size="17" font-weight="400">Skip the measurement update.</text><text x="327.00" y="321.00" fill="#212b49" text-anchor="start" font-size="17" font-weight="400">Carry the predicted state forward.</text><polyline points="693.0,295.0 738.0,295.0 738.0,180.0" fill="none" stroke="#627281" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline></g><g class="fragment" data-fragment-index="3"><polyline points="738.0,180.0 785.0,180.0" fill="none" stroke="#627281" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline><path d="M778,176 L785,180 L778,184" fill="none" stroke="#627281" stroke-width="1.8"></path><rect x="790" y="131" width="379" height="100" rx="5" fill="#212b49" stroke="#212b49" stroke-width="1.5"></rect><text x="811.00" y="161.00" fill="white" text-anchor="start" font-size="23" font-weight="700">Predict next month</text><text x="811.00" y="190.00" fill="white" text-anchor="start" font-size="19" font-weight="400">Project the updated level, trend</text><text x="811.00" y="214.00" fill="white" text-anchor="start" font-size="19" font-weight="400">and seasonal state.</text><polyline points="979.0,232.0 979.0,257.0" fill="none" stroke="#627281" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline><path d="M975,250 L979,257 L983,250" fill="none" stroke="#627281" stroke-width="1.8"></path><rect x="790" y="262" width="379" height="74" rx="5" fill="#e8f0f6" stroke="#7194b0" stroke-width="1.5"></rect><text x="807.00" y="289.00" fill="#212b49" text-anchor="start" font-size="21" font-weight="700">Calibrate forecast uncertainty</text><text x="807.00" y="316.00" fill="#212b49" text-anchor="start" font-size="17" font-weight="400">Conformal prediction using past errors.</text></g>
+</svg>
+</section>
+<section id="equation" class="level2">
+<h2 class="anchored" data-anchor-id="equation">What does one clinic record tell the filter?</h2>
+<div class="live-frames" aria-label="Normal month. The model predicts 100 units. All 110 requested units are supplied. With a gain of 0.4, the estimate becomes 104."><img src="assets/update-0.svg" alt="Normal month. The model predicts 100 units. All 110 requested units are supplied. With a gain of 0.4, the estimate becomes 104."><img class="fragment" data-fragment-index="1" src="assets/update-1.svg" alt="Stockout at 100, with the possible demand above 100 shaded."><img class="fragment" data-fragment-index="2" src="assets/update-2.svg" alt="The mean of demand conditional on reaching 100 is about 116."><img class="fragment" data-fragment-index="3" src="assets/update-3.svg" alt="Zero issues during closure are compatible with demand of 80, 100 or 120."><img class="fragment" data-fragment-index="4" src="assets/update-4.svg" alt="Updating from zero with an illustrative gain of 0.4 gives 60. Skipping the measurement update keeps the predicted mean at 100."></div><img class="print-frames" src="assets/update-print.svg" alt="Normal issue, stockout and service interruption compared.">
+</section>
+<section id="framework" class="level2">
+<h2 class="anchored" data-anchor-id="framework">Our evaluation setup</h2>
+<table class="study-compare caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 40%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<td aria-hidden="true"></td>
+<th data-quarto-table-cell-role="th" scope="col">Numerical experiment</th>
+<th class="fragment" data-quarto-table-cell-role="th" data-fragment-index="1" scope="col">Empirical analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Series</th>
+<td><strong>1,000</strong> store–product series<br>
+100 stores × 10 products</td>
+<td class="fragment" data-fragment-index="1"><strong>507</strong> facility–product series<br>
+Nine contraceptive products in Côte d’Ivoire</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Target</th>
+<td>Monthly demand for one product at one store</td>
+<td class="fragment" data-fragment-index="1">Monthly demand for one product at one facility</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Disruptions</th>
+<td>Simulated stockouts and service closures</td>
+<td class="fragment" data-fragment-index="1">Stockout days and planner comments</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Demand we can evaluate</th>
+<td>Known underlying demand in every test month</td>
+<td class="fragment" data-fragment-index="1">Recorded issues in uncensored test months</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Forecasts compared</th>
+<td>TCKF, statistical methods, LightGBM and TimeGPT</td>
+<td class="fragment" data-fragment-index="1">The same models, plus system-generated and demand-planner forecasts</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="evaluation" class="level2">
+<h2 class="anchored" data-anchor-id="evaluation">How did we test each monthly forecast?</h2>
+<p class="diagram-intro">
+<strong>Rolling-origin evaluation.</strong> Forecast one month, add that month to the training history, then move the origin forward.
+</p>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rolling-origin evaluation with an expanding training window" viewbox="0 0 1180 364" font-family="Inter,Arial,sans-serif">
+<title>
+Rolling-origin evaluation with an expanding training window
+</title>
+<text x="12.00" y="32.00" fill="#285e91" text-anchor="start" font-size="25" font-weight="700">Numerical experiment</text><text x="12.00" y="64.00" fill="#596b79" text-anchor="start" font-size="17" font-weight="400">Forecast origin</text><text x="152.00" y="64.00" fill="#596b79" text-anchor="start" font-size="17" font-weight="400">Information available at that origin</text><text x="12.00" y="113.00" fill="#182d4d" text-anchor="start" font-size="19" font-weight="400">End of 70</text><rect x="142" y="89" width="161" height="39" rx="5" fill="#e4ebf2" stroke="#becbd5" stroke-width="1.5"></rect><text x="222.00" y="114.00" fill="#182d4d" text-anchor="middle" font-size="15" font-weight="400">Months 1–70</text><rect x="310" y="89" width="75" height="39" rx="5" fill="#285e91" stroke="#285e91" stroke-width="1.5"></rect><text x="347.00" y="114.00" fill="white" text-anchor="middle" font-size="15" font-weight="700">71</text><text x="12.00" y="171.00" fill="#182d4d" text-anchor="start" font-size="19" font-weight="400">End of 71</text><rect x="142" y="147" width="161" height="39" rx="5" fill="#e4ebf2" stroke="#becbd5" stroke-width="1.5"></rect><text x="222.00" y="172.00" fill="#182d4d" text-anchor="middle" font-size="15" font-weight="400">Months 1–70</text><rect x="310" y="147" width="75" height="39" rx="5" fill="#e4ebf2" stroke="#becbd5" stroke-width="1.5"></rect><text x="347.00" y="172.00" fill="#182d4d" text-anchor="middle" font-size="15" font-weight="400">71</text><rect x="390" y="147" width="75" height="39" rx="5" fill="#285e91" stroke="#285e91" stroke-width="1.5"></rect><text x="427.00" y="172.00" fill="white" text-anchor="middle" font-size="15" font-weight="700">72</text><text x="12.00" y="229.00" fill="#182d4d" text-anchor="start" font-size="19" font-weight="400">End of 72</text><rect x="142" y="205" width="161" height="39" rx="5" fill="#e4ebf2" stroke="#becbd5" stroke-width="1.5"></rect><text x="222.00" y="230.00" fill="#182d4d" text-anchor="middle" font-size="15" font-weight="400">Months 1–70</text><rect x="310" y="205" width="75" height="39" rx="5" fill="#e4ebf2" stroke="#becbd5" stroke-width="1.5"></rect><text x="347.00" y="230.00" fill="#182d4d" text-anchor="middle" font-size="15" font-weight="400">71</text><rect x="390" y="205" width="75" height="39" rx="5" fill="#e4ebf2" stroke="#becbd5" stroke-width="1.5"></rect><text x="427.00" y="230.00" fill="#182d4d" text-anchor="middle" font-size="15" font-weight="400">72</text><rect x="470" y="205" width="75" height="39" rx="5" fill="#285e91" stroke="#285e91" stroke-width="1.5"></rect><text x="507.00" y="230.00" fill="white" text-anchor="middle" font-size="15" font-weight="700">73</text><text x="12.00" y="300.00" fill="#182d4d" text-anchor="start" font-size="20" font-weight="700">Repeat through month 100.</text><g class="fragment" data-fragment-index="1"><text x="601.00" y="32.00" fill="#285e91" text-anchor="start" font-size="25" font-weight="700">Côte d’Ivoire</text><text x="601.00" y="64.00" fill="#596b79" text-anchor="start" font-size="17" font-weight="400">Forecast origin</text><text x="741.00" y="64.00" fill="#596b79" text-anchor="start" font-size="17" font-weight="400">Information available at that origin</text><text x="601.00" y="113.00" fill="#182d4d" text-anchor="start" font-size="19" font-weight="400">Dec 2018</text><rect x="731" y="89" width="161" height="39" rx="5" fill="#e4ebf2" stroke="#becbd5" stroke-width="1.5"></rect><text x="811.00" y="114.00" fill="#182d4d" text-anchor="middle" font-size="15" font-weight="400">Jan 2016 – Dec 2018</text><rect x="899" y="89" width="75" height="39" rx="5" fill="#285e91" stroke="#285e91" stroke-width="1.5"></rect><text x="936.00" y="114.00" fill="white" text-anchor="middle" font-size="15" font-weight="700">Jan 2019</text><text x="601.00" y="171.00" fill="#182d4d" text-anchor="start" font-size="19" font-weight="400">Jan 2019</text><rect x="731" y="147" width="161" height="39" rx="5" fill="#e4ebf2" stroke="#becbd5" stroke-width="1.5"></rect><text x="811.00" y="172.00" fill="#182d4d" text-anchor="middle" font-size="15" font-weight="400">Jan 2016 – Dec 2018</text><rect x="899" y="147" width="75" height="39" rx="5" fill="#e4ebf2" stroke="#becbd5" stroke-width="1.5"></rect><text x="936.00" y="172.00" fill="#182d4d" text-anchor="middle" font-size="15" font-weight="400">Jan 2019</text><rect x="979" y="147" width="75" height="39" rx="5" fill="#285e91" stroke="#285e91" stroke-width="1.5"></rect><text x="1016.00" y="172.00" fill="white" text-anchor="middle" font-size="15" font-weight="700">Feb 2019</text><text x="601.00" y="229.00" fill="#182d4d" text-anchor="start" font-size="19" font-weight="400">Feb 2019</text><rect x="731" y="205" width="161" height="39" rx="5" fill="#e4ebf2" stroke="#becbd5" stroke-width="1.5"></rect><text x="811.00" y="230.00" fill="#182d4d" text-anchor="middle" font-size="15" font-weight="400">Jan 2016 – Dec 2018</text><rect x="899" y="205" width="75" height="39" rx="5" fill="#e4ebf2" stroke="#becbd5" stroke-width="1.5"></rect><text x="936.00" y="230.00" fill="#182d4d" text-anchor="middle" font-size="15" font-weight="400">Jan 2019</text><rect x="979" y="205" width="75" height="39" rx="5" fill="#e4ebf2" stroke="#becbd5" stroke-width="1.5"></rect><text x="1016.00" y="230.00" fill="#182d4d" text-anchor="middle" font-size="15" font-weight="400">Feb 2019</text><rect x="1059" y="205" width="75" height="39" rx="5" fill="#285e91" stroke="#285e91" stroke-width="1.5"></rect><text x="1096.00" y="230.00" fill="white" text-anchor="middle" font-size="15" font-weight="700">Mar 2019</text><text x="601.00" y="300.00" fill="#182d4d" text-anchor="start" font-size="20" font-weight="700">Repeat through December 2019.</text></g><rect x="15" y="332" width="23" height="17" fill="#e4ebf2"></rect><text x="47.00" y="347.00" fill="#182d4d" text-anchor="start" font-size="18" font-weight="400">Training history</text><rect x="234" y="332" width="23" height="17" fill="#285e91"></rect><text x="267.00" y="347.00" fill="#182d4d" text-anchor="start" font-size="18" font-weight="400">Month forecast and scored where demand is observable</text>
+</svg>
+</section>
+<section id="ranks" class="level2">
+<h2 class="anchored" data-anchor-id="ranks">How did the point forecasts rank?</h2>
+<div class="rank-pair"><div><h3 class="anchored">Numerical experiment</h3><img src="assets/rank-synthetic.svg" alt="Fourteen methods, with TCKF ranked first at a mean rank of 3.11 and censored ARIMA next at 4.79."></div><div class="fragment" data-fragment-index="1"><h3 class="anchored">Côte d’Ivoire: expanded comparison</h3><img src="assets/rank-empirical.svg" alt="Mean ranks across 16 forecasts: TCKF 4.93, system-generated 7.52, demand planner 10.76."></div></div><p class="chart-caption">Lower ranks mean smaller relative errors. Bars show 95% Nemenyi comparison intervals. The empirical panel uses 4,092 matched months across 450 facility–product series.</p>
+</section>
+<section id="inventory-design" class="level2">
+<h2 class="anchored" data-anchor-id="inventory-design">How did we set up the inventory simulation?</h2>
+<ul class="simulation-lines"><li><b>Monthly review.</b> The clinic counts stock on hand and on order. Demand it cannot fill that month is lost.</li><li class="fragment" data-fragment-index="1"><b>Delivery.</b> The order arrives one month later in the base case. We also tested longer and variable lead times.</li></ul>
+
+<table class="inventory-rules fragment caption-top table" data-fragment-index="2">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 43%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Ordering policy</th>
+<th data-quarto-table-cell-role="th" scope="col">How the clinic sets its stock target</th>
+<th data-quarto-table-cell-role="th" scope="col">Rules tested</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Current practice</th>
+<td>Multiply the monthly point forecast.</td>
+<td>3 months of forecast demand</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Quantile-based</th>
+<td>Choose a percentile of forecast demand.</td>
+<td>80th, 85th, 90th or 95th</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Myopic</th>
+<td>Weigh the cost of a shortage against the cost of holding stock.</td>
+<td>Shortage-to-holding cost ratios of 5, 10 or 20</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="numinventory" class="level2">
+<h2 class="anchored" data-anchor-id="numinventory">Service and stock in the numerical experiment</h2>
+<img class="paper-policy-figure" src="assets/policies-numerical.png" data-origin="Main-Paper-Figure-04.pdf" alt="Eight replenishment policies. Each blue circle shows TCKF. The horizontal axis is average inventory and the vertical axis is the proportion of months fully served.">
+</section>
+<section id="inventory" class="level2">
+<h2 class="anchored" data-anchor-id="inventory">Service and stock in Côte d’Ivoire</h2>
+<img class="paper-policy-figure" src="assets/policies-service-tall.png" data-origin="Main-Paper-Figure-05.pdf" alt="All eight ordering policies. Months fully served against total proxy value of opening inventory. Under the 90th percentile rule, service is 88.6% for the system, 93.4% for TCKF and 97.1% for the planner.">
+</section>
+<section id="health" class="level2">
+<h2 class="anchored" data-anchor-id="health">Stockouts and potential contraceptive access</h2>
+<p class="access-source"><strong>Our assumption:</strong> For each additional contraceptive method consistently available, modern contraceptive prevalence rises by 6.5 percentage points. <span class="calculator-credit">Framework: <a href="https://www.rhsupplies.org/activities-resources/tools/reducing-stockouts-impact-calculator/">RHSC Reducing Stockouts Impact Calculator</a></span></p>
+<img class="paper-policy-figure" src="assets/policies-access.png" data-origin="Main-Paper-Figure-06.pdf" alt="Relative modelled loss in modern contraceptive prevalence against opening months of stock across eight policies. TCKF is the reference at zero in each panel. Under Q90 the system is at 0.029 and the planner at −0.021.">
+</section>
+<section id="evidence" class="level2">
+<h2 class="anchored" data-anchor-id="evidence">Key findings</h2>
+<table class="evidence-table interview-findings caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Finding</th>
+<th data-quarto-table-cell-role="th" scope="col">Implication for planning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A stockout tells us demand reached the stock limit. During a closure, demand is unknown.</td>
+<td>Record why supply stopped so the forecast can use the right update.</td>
+</tr>
+<tr class="fragment even">
+<td>TCKF ranked first for accuracy. The ordering rule affected service and stock.</td>
+<td>Compare how often clinics fill demand and how much stock they carry.</td>
+</tr>
+<tr class="fragment odd">
+<td>We estimated how stockouts could affect contraceptive access.</td>
+<td>To measure actual use, we need to know what clients did when their method was unavailable.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="social-good" class="level2 dark-slide" data-background-color="#212b49">
+<h2 class="dark-slide anchored" data-background-color="#212b49" data-anchor-id="social-good"></h2>
+<div class="programme-transition">
+<p class="programme-question"><strong>When does a better forecast lead to a better decision, and who benefits?</strong></p>
+
+<p class="programme-bridge">In our inventory simulations, planners’ adjustments often improved availability, but they also required more stock. How should planners make that trade-off when several clinics depend on the same limited supply?</p>
+</div>
+</section>
+<section id="bristol-questions" class="level2">
+<h2 class="anchored" data-anchor-id="bristol-questions">Three questions for my research at Bristol</h2>
+<ol class="programme-rows question-rows">
+<li><h3 class="anchored">Modelling uncertainty</h3><p>When a clinic runs out of stock, how reliably can we estimate the demand we never saw?</p></li>
+<li class="fragment"><h3 class="anchored">Human judgement and AI</h3><p>Can an AI assistant help planners investigate an unexpected forecast and decide when to override it?</p></li>
+<li class="fragment"><h3 class="anchored">Evaluating decisions</h3><p>Over repeated orders, which approaches keep medicines available, how much stock do they require, and which clinics still run short?</p></li>
+</ol>
+</section>
+<section id="bristol-pilot" class="level2">
+<h2 class="anchored" data-anchor-id="bristol-pilot">How I’d get started at Bristol</h2>
+<ol class="programme-rows pilot-steps">
+<li><h3 class="anchored">Meet colleagues</h3><p>Start in <strong>Technology and Operations</strong>. Join conversations in the School’s supply chain and public services research groups.</p></li>
+<li class="fragment" data-fragment-index="0"><h3 class="anchored">Bring planners into the discussion</h3><p>Reconnect with <strong>EPSS, JSI and Oslo’s HISP Centre</strong>. Build on our team’s joint first place in the <strong>Bristol NHS forecasting contest</strong>.</p></li>
+<li class="fragment" data-fragment-index="1"><h3 class="anchored">Design one pilot together</h3><p>Choose one recurring decision. Agree what evidence to collect and what improvement would look like to the people making it.</p></li>
+</ol>
+</section>
+<section id="bristol-plan" class="level2">
+<h2 class="anchored" data-anchor-id="bristol-plan">A five-year plan for forecasting and social good</h2>
+<table class="bristol-plan-table caption-top table" aria-label="Five-year research plan">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 16%">
+<col style="width: 21%">
+<col style="width: 16%">
+<col style="width: 18%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<td></td>
+<th data-quarto-table-cell-role="th" scope="col">Year 1</th>
+<th class="fragment" data-quarto-table-cell-role="th" scope="col" data-fragment-index="0">Year 2</th>
+<th class="fragment" data-quarto-table-cell-role="th" scope="col" data-fragment-index="0">Year 3</th>
+<th class="fragment" data-quarto-table-cell-role="th" scope="col" data-fragment-index="1">Year 4</th>
+<th class="fragment" data-quarto-table-cell-role="th" scope="col" data-fragment-index="1">Year 5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Milestone</th>
+<td>Design the pilot</td>
+<td class="fragment" data-fragment-index="0">Study planner judgement</td>
+<td class="fragment" data-fragment-index="0">Follow the orders</td>
+<td class="fragment" data-fragment-index="1">Test a second setting</td>
+<td class="fragment" data-fragment-index="1">Share what works</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Research</th>
+<td>Measure forecast uncertainty after stockouts.</td>
+<td class="fragment" data-fragment-index="0">Compare orders made with a forecast alone and with AI assistance.</td>
+<td class="fragment" data-fragment-index="0">Track adjustments, stock held and shortages across clinics.</td>
+<td class="fragment" data-fragment-index="1">Explore a retail comparison through Tesco contacts, focusing on availability and waste.</td>
+<td class="fragment" data-fragment-index="1">Compare findings across settings and document changes in practice.</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Students and partners</th>
+<td>Define an MSc project with health supply planners.</td>
+<td class="fragment" data-fragment-index="0">Develop a PhD proposal with a candidate, co-supervisor and partner.</td>
+<td class="fragment" data-fragment-index="0">Support the doctoral researcher’s study of when local knowledge improves an order.</td>
+<td class="fragment" data-fragment-index="1">Design the comparison with a UK retail planning team.</td>
+<td class="fragment" data-fragment-index="1">Share doctoral findings and run practitioner training.</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Funding and outputs</th>
+<td>Explore Bristol Digital Futures Institute seed funding.</td>
+<td class="fragment" data-fragment-index="0">Develop an ESRC Grow Award bid and a South West Doctoral Training Partnership studentship application.</td>
+<td class="fragment" data-fragment-index="0">Partner field study and joint paper.</td>
+<td class="fragment" data-fragment-index="1">Explore an Innovate UK Knowledge Transfer Partnership.</td>
+<td class="fragment" data-fragment-index="1">Cross-setting paper and open evaluation tools.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="thanks" class="level2 thanks-new dark-slide" data-background-color="#212b49">
+<h2 class="thanks-new dark-slide anchored" data-background-color="#212b49" data-anchor-id="thanks">Thank you</h2>
+<div class="thanks-grid"><div><p class="thanks-paper">Estimating censored demand in family planning supply chains</p><p class="journal"><em>Production and Operations Management</em></p><p>Joint work with Bahman Rostami-Tabar, Aris Syntetos, Federico Liberatore and Glenn R. Milano.</p><p class="grant">With thanks to the fieldwork collaborators and data providers. Supported by a Welsh Graduate School for the Social Sciences PhD studentship.</p><a href="https://github.com/chamara7h/Estimating-censored-demand-in-family-planning-supply-chains">Study data and analysis code on GitHub</a></div><div class="scan"><a href="https://doi.org/10.1177/10591478261511731"><img src="assets/paper-qr.png" alt="Scan to open the paper at its DOI"><span>Read the paper</span></a></div></div><div class="thanks-support"><img class="cardiff-mark" src="assets/cardiff-university.svg" alt="Cardiff University"><img class="dlsg-mark" src="assets/dlsg-white.svg" alt="Data Lab for Social Good"><img class="wgss-mark" src="assets/wgss.png" alt="Welsh Graduate School for the Social Sciences"><img src="assets/ukri.png" alt="UKRI Economic and Social Research Council"><img class="usaid-mark" src="assets/usaid.png" alt="United States Agency for International Development (USAID)"></div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="quarto-appendix" class="default page-columns page-full"><section id="backup-index" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">Appendix</h2><div class="quarto-appendix-contents">
+
+<nav class="appendix-nav by-topic"><div><h3 class="anchored">Forecasting method</h3><a href="#/backup-method">Demand state</a><a href="#/backup-gain">Three measurement updates</a><a href="#/backup-truncation">Stockout calculation</a><a href="#/backup-calibration">Conformal interval</a><a href="#/backup-spec">Model specification</a></div><div><h3 class="anchored">Forecast evaluation</h3><a href="#/backup-ablation">Separate and pooled updates</a><a href="#/backup-forecast">Point forecast benchmarks</a><a href="#/backup-skill">Q90 forecast skill</a></div><div><h3 class="anchored">Inventory and access</h3><a href="#/backup-order">Order-up-to equations</a><a href="#/unmet">Unmet demand in Côte d’Ivoire</a><a href="#/backup-inventory">Current rule and Q90 values</a><a href="#/backup-quantiles">All four quantile rules</a><a href="#/backup-leadtime">Delivery lead times</a><a href="#/backup-access-equation">Relative mCPR loss equation</a></div></nav>
+</div></section><section id="backup-method" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">How the demand state evolves</h2><div class="quarto-appendix-contents">
+
+<p>The state <span class="math inline">\(X_t\)</span> contains level, trend and seasonality.</p>
+<p><span class="math display">\[X_t=F X_{t-1}+\eta_t,\quad \eta_t\sim\mathcal N(0,Q_t),\qquad D_t=H X_t+\varepsilon_t.\]</span></p>
+<p><span class="math display">\[\mu_t=H\hat X_{t\mid t-1},\qquad \sigma_t^2=H P_{t\mid t-1}H^\top+R.\]</span></p>
+<p>For a run of <span class="math inline">\(k_t\)</span> censored months, <span class="math inline">\(Q_t=Q_0+\lambda k_t I\)</span>. A longer run allows more uncertainty in the state.</p>
+<p><a href="#backup-index" class="back-home">Appendix</a></p>
+</div></section><section id="backup-gain" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">One update equation, three observations</h2><div class="quarto-appendix-contents">
+
+<p><span class="math display">\[K_t=P_{t\mid t-1}H^\top/\sigma_t^2,\qquad
+\hat X_{t\mid t}=\hat X_{t\mid t-1}+K_t\,\delta_t.\]</span></p>
+<p><span class="math display">\[\delta_t=
+\begin{cases}
+y_t-\mu_t &amp; \text{normal observation},\\[5pt]
+E(D_t\mid D_t\ge s_t)-\mu_t &amp; \text{stockout at }s_t,\\[5pt]
+0 &amp; \text{known service interruption}.
+\end{cases}\]</span></p>
+<p>At a closure, carrying the state forward assumes the interruption gives no extra demand information conditional on the history.</p>
+<p><a href="#backup-index" class="back-home">Appendix</a></p>
+</div></section><section id="backup-truncation" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">The stockout calculation</h2><div class="quarto-appendix-contents">
+
+<p>For a predictive normal distribution with mean <span class="math inline">\(\mu_t\)</span>, standard deviation <span class="math inline">\(\sigma_t\)</span> and a stockout at <span class="math inline">\(s_t\)</span>,</p>
+<p><span class="math display">\[a_t=\frac{s_t-\mu_t}{\sigma_t},\qquad
+E(D_t\mid D_t\ge s_t)=\mu_t+\sigma_t\frac{\phi(a_t)}{1-\Phi(a_t)}.\]</span></p>
+<p>With <span class="math inline">\(\mu_t=100\)</span>, <span class="math inline">\(\sigma_t=20\)</span> and <span class="math inline">\(s_t=100\)</span>, the conditional mean is <span class="math inline">\(100+20\sqrt{2/\pi}\approx115.96\)</span> units.</p>
+<p>The filter uses this conditional mean in the measurement update. The stockout itself reveals only the lower bound.</p>
+<p><a href="#backup-index" class="back-home">Appendix</a></p>
+</div></section><section id="backup-calibration" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">How the prediction interval is calibrated</h2><div class="quarto-appendix-contents">
+
+<p>Collect the past forecast errors from uncensored months.</p>
+<p><span class="math display">\[r_i=|y_i-\mu_i|,\qquad R_t=\{r_i:i&lt;t,\;i\text{ uncensored}\}.\]</span></p>
+<p><span class="math display">\[c_\alpha=\operatorname{Quantile}_{1-\alpha}(R_t),\qquad
+I_t=[\,\max(0,\mu_t-c_\alpha),\;\mu_t+c_\alpha\,].\]</span></p>
+<p>The lower bound is clipped at zero. Approximate exchangeability of the calibration residuals supports the coverage interpretation.</p>
+<p><a href="#backup-index" class="back-home">Appendix</a></p>
+</div></section><section id="backup-ablation" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">Accuracy and coverage across disruption scenarios</h2><div class="quarto-appendix-contents">
+
+<img class="original-result diag-full" src="assets/regime-diagnostic.png" alt="Published simulation diagnostic comparing point RMSE and quantile coverage for pooled and separate updates, by interruption duration and evaluation period.">
+<p><a href="#backup-index" class="back-home">Appendix</a></p>
+</div></section><section id="backup-spec" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">State specification and interval calibration</h2><div class="quarto-appendix-contents">
+
+<img class="original-result" src="assets/calibration-sensitivity.png" alt="Original E-companion diagnostic, point RMSE versus coverage for global and rolling calibration across state specifications and inflation choices.">
+<p><a href="#backup-index" class="back-home">Appendix</a></p>
+</div></section><section id="backup-forecast" class="level2 appendix page-columns page-full"><h2 class="anchored quarto-appendix-heading">Point forecasts across all methods</h2><div class="quarto-appendix-contents page-columns page-full">
+
+<p><img src="assets/forecast-all.svg" class="full-forecast-chart img-fluid" alt="All fourteen methods from the accepted synthetic and empirical forecast tables, shown on the original FVA scale."></p>
+
+<div class="no-row-height column-margin column-container"><div class="margin-aside">
+<p>Source: accepted manuscript forecast tables. Mean FVA relative to TCKF; higher is better. Censored variants use regime information. These tables do not include the two operational baselines used in the inventory comparison.</p>
+</div></div><p><a href="#backup-index" class="back-home">Appendix</a></p>
+</div></section><section id="backup-skill" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">Q90 forecast skill across all methods</h2><div class="quarto-appendix-contents">
+
+<div class="skill-backup"><div><h3 class="anchored">Numerical experiment</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Forecast</th>
+<th data-quarto-table-cell-role="th">Mean Q90 skill</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TCKF</td>
+<td>0.000</td>
+</tr>
+<tr class="even">
+<td>Censored Mean</td>
+<td>−2.628</td>
+</tr>
+<tr class="odd">
+<td>Censored ARIMA</td>
+<td>−4.065</td>
+</tr>
+<tr class="even">
+<td>Censored Linear Regression</td>
+<td>−4.136</td>
+</tr>
+<tr class="odd">
+<td>SBA</td>
+<td>−4.226</td>
+</tr>
+<tr class="even">
+<td>Linear Regression</td>
+<td>−4.502</td>
+</tr>
+<tr class="odd">
+<td>ETS</td>
+<td>−4.523</td>
+</tr>
+<tr class="even">
+<td>Mean</td>
+<td>−5.118</td>
+</tr>
+<tr class="odd">
+<td>ARIMA</td>
+<td>−5.357</td>
+</tr>
+<tr class="even">
+<td>LightGBM</td>
+<td>−5.380</td>
+</tr>
+<tr class="odd">
+<td>Naive</td>
+<td>−5.851</td>
+</tr>
+<tr class="even">
+<td>TimeGPT</td>
+<td>−6.662</td>
+</tr>
+<tr class="odd">
+<td>Censored TimeGPT</td>
+<td>−15.199</td>
+</tr>
+<tr class="even">
+<td>Censored LightGBM</td>
+<td>−45.753</td>
+</tr>
+</tbody>
+</table>
+</div><div><h3 class="anchored">Côte d’Ivoire</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Forecast</th>
+<th data-quarto-table-cell-role="th">Mean Q90 skill</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TCKF</td>
+<td>0.000</td>
+</tr>
+<tr class="even">
+<td>Mean</td>
+<td>−3.738</td>
+</tr>
+<tr class="odd">
+<td>Censored Mean</td>
+<td>−3.902</td>
+</tr>
+<tr class="even">
+<td>LightGBM</td>
+<td>−4.114</td>
+</tr>
+<tr class="odd">
+<td>ETS</td>
+<td>−4.286</td>
+</tr>
+<tr class="even">
+<td>Censored LightGBM</td>
+<td>−4.348</td>
+</tr>
+<tr class="odd">
+<td>SBA</td>
+<td>−4.434</td>
+</tr>
+<tr class="even">
+<td>Naive</td>
+<td>−4.853</td>
+</tr>
+<tr class="odd">
+<td>ARIMA</td>
+<td>−5.141</td>
+</tr>
+<tr class="even">
+<td>Censored ARIMA</td>
+<td>−5.781</td>
+</tr>
+<tr class="odd">
+<td>Linear Regression</td>
+<td>−6.731</td>
+</tr>
+<tr class="even">
+<td>Censored Linear Regression</td>
+<td>−7.221</td>
+</tr>
+<tr class="odd">
+<td>Censored TimeGPT</td>
+<td>−8.406</td>
+</tr>
+<tr class="even">
+<td>TimeGPT</td>
+<td>−8.818</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<p><a href="#backup-index" class="back-home">Appendix</a></p>
+</div></section><section id="backup-order" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">How the inventory targets and orders are calculated</h2><div class="quarto-appendix-contents">
+
+<p>At monthly review, inventory position <span class="math inline">\(IP_t\)</span> is stock on hand plus pipeline stock.</p>
+<p><span class="math display">\[U_t^{\mathrm{current}}=3\hat D_{t+1},\qquad
+U_t^{(\tau)}=\widehat Q_\tau(D_{t+1}\mid\mathcal F_t),\quad \tau\in\{0.80,0.85,0.90,0.95\}.\]</span></p>
+<p><span class="math display">\[q_t=\max(0,U_t-IP_t).\]</span></p>
+<p>In the base case the order arrives one month later. Demand beyond available inventory is lost in that month.</p>
+<p><a href="#backup-index" class="back-home">Appendix</a></p>
+</div></section><section id="unmet" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">How much demand went unmet in Côte d’Ivoire?</h2><div class="quarto-appendix-contents">
+
+<img class="paper-policy-figure" src="assets/policies-unmet-tall.png" data-origin="E-companion-Figure-05.pdf" alt="All eight ordering policies. The vertical axis is the fraction of units left unmet. At Q95, the planner leaves 1.1% unmet, the system 2.9% and TCKF 5.1%.">
+<p><a href="#backup-index" class="back-home">Appendix</a></p>
+</div></section><section id="backup-inventory" class="level2 appendix page-columns page-full"><h2 class="anchored quarto-appendix-heading">Exact empirical inventory results</h2><div class="quarto-appendix-contents page-columns page-full">
+
+<table class="backup-table">
+<thead>
+<tr>
+<th>
+Policy
+</th>
+<th>
+Forecast
+</th>
+<th>
+CSL
+</th>
+<th>
+Lost-demand rate
+</th>
+<th>
+Opening MOS
+</th>
+<th>
+Proxy value (US$)
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Current rule
+</td>
+<td>
+TCKF
+</td>
+<td>
+0.918
+</td>
+<td>
+0.069
+</td>
+<td>
+3.40
+</td>
+<td>
+404,119
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+System-Generated
+</td>
+<td>
+0.937
+</td>
+<td>
+0.052
+</td>
+<td>
+3.43
+</td>
+<td>
+449,004
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+Demand Planner
+</td>
+<td>
+0.987
+</td>
+<td>
+0.010
+</td>
+<td>
+5.43
+</td>
+<td>
+606,630
+</td>
+</tr>
+<tr>
+<td>
+Quantile 90
+</td>
+<td>
+TCKF
+</td>
+<td>
+0.934
+</td>
+<td>
+0.054
+</td>
+<td>
+2.71
+</td>
+<td>
+361,648
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+System-Generated
+</td>
+<td>
+0.886
+</td>
+<td>
+0.059
+</td>
+<td>
+1.94
+</td>
+<td>
+265,155
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+Demand Planner
+</td>
+<td>
+0.971
+</td>
+<td>
+0.018
+</td>
+<td>
+3.41
+</td>
+<td>
+388,525
+</td>
+</tr>
+</tbody>
+</table>
+
+<div class="no-row-height column-margin column-container"><div class="margin-aside">
+<p>Source: detailed empirical inventory table in the accepted E-companion. MOS: months of stock. CSL and lost-demand rate measure different aspects of service. Proxy value aggregates opening-stock snapshots; it is not a cost saving or required budget.</p>
+</div></div><p><a href="#backup-index" class="back-home">Appendix</a></p>
+</div></section><section id="backup-quantiles" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">Exact results for the four quantile rules</h2><div class="quarto-appendix-contents">
+
+<table class="backup-table four-targets caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Policy</th>
+<th data-quarto-table-cell-role="th">Forecast</th>
+<th data-quarto-table-cell-role="th">Cycle service</th>
+<th data-quarto-table-cell-role="th">Lost-demand rate</th>
+<th data-quarto-table-cell-role="th">Opening months</th>
+<th data-quarto-table-cell-role="th">Proxy value (US$)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Quantile 80</td>
+<td>TCKF</td>
+<td>0.925</td>
+<td>0.060</td>
+<td>2.63</td>
+<td>346,092</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>System-Generated</td>
+<td>0.814</td>
+<td>0.108</td>
+<td>1.62</td>
+<td>221,086</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Demand Planner</td>
+<td>0.952</td>
+<td>0.029</td>
+<td>3.16</td>
+<td>353,105</td>
+</tr>
+<tr class="even">
+<td>Quantile 85</td>
+<td>TCKF</td>
+<td>0.929</td>
+<td>0.057</td>
+<td>2.66</td>
+<td>352,490</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>System-Generated</td>
+<td>0.848</td>
+<td>0.084</td>
+<td>1.76</td>
+<td>243,338</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Demand Planner</td>
+<td>0.961</td>
+<td>0.024</td>
+<td>3.26</td>
+<td>368,578</td>
+</tr>
+<tr class="odd">
+<td>Quantile 90</td>
+<td>TCKF</td>
+<td>0.934</td>
+<td>0.054</td>
+<td>2.71</td>
+<td>361,648</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>System-Generated</td>
+<td>0.886</td>
+<td>0.059</td>
+<td>1.94</td>
+<td>265,155</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Demand Planner</td>
+<td>0.971</td>
+<td>0.018</td>
+<td>3.41</td>
+<td>388,525</td>
+</tr>
+<tr class="even">
+<td>Quantile 95</td>
+<td>TCKF</td>
+<td>0.937</td>
+<td>0.051</td>
+<td>2.79</td>
+<td>375,192</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>System-Generated</td>
+<td>0.918</td>
+<td>0.029</td>
+<td>2.26</td>
+<td>302,563</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Demand Planner</td>
+<td>0.980</td>
+<td>0.011</td>
+<td>3.64</td>
+<td>416,464</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#backup-index" class="back-home">Appendix</a></p>
+</div></section><section id="backup-leadtime" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">What happens when deliveries take longer?</h2><div class="quarto-appendix-contents">
+
+<img class="original-result" src="assets/policies-leadtime.png" alt="Achieved cycle service across fixed one-, two- and three-month lead times and variable delays, for eight policies.">
+<p><a href="#backup-index" class="back-home">Appendix</a></p>
+</div></section><section id="backup-access-equation" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">From stockout exposure to relative mCPR loss</h2><div class="quarto-appendix-contents">
+
+<p>For forecast <span class="math inline">\(m\)</span> and ordering policy <span class="math inline">\(p\)</span>, compare its stockout rate with TCKF under the same policy.</p>
+<p><span class="math display">\[\Delta SO_{m,p}=SO_{m,p}-SO_{\mathrm{TCKF},p}.\]</span></p>
+<p>The empirical figure applies the availability coefficient <span class="math inline">\(\rho=0.065\)</span> across <span class="math inline">\(J=9\)</span> contraceptive product categories.</p>
+<p><span class="math display">\[L_{m,p}^{\mathrm{relative}}=\rho J\,\Delta SO_{m,p}.\]</span></p>
+<p>TCKF is zero by construction. Positive values indicate higher modelled loss relative to TCKF.</p>
+<p><a href="#backup-index" class="back-home">Appendix</a></p>
+
+
+</div></section></div></main> <!-- /main -->
+<script src="../../../assets/site.js?v=20261030" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Made with ♥ and Quarto</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

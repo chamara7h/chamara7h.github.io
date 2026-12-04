@@ -31,6 +31,8 @@
   {
     "listing": "/talks/index.html",
     "items": [
+      "/talks/bristol/index.html",
+      "/talks/isf_2026/index.html",
       "/talks/jsi_session/index.html",
       "/talks/dhis2_demo/index.html",
       "/talks/lomsac_2026/index.html",

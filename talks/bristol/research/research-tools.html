@@ -1,0 +1,17 @@
+<script>
+// Number the timed presentation separately from the question slides.
+(() => {
+  function setup() {
+    const slides = Reveal.getSlides();
+    const main = slides.filter(slide => !slide.classList.contains('appendix'));
+    Reveal.configure({slideNumber: () => {
+      const current = Reveal.getCurrentSlide();
+      const i = slides.indexOf(current);
+      return i < main.length ? [i + 1, ' / ', main.length] : [`Backup ${i - main.length + 1} / ${slides.length - main.length}`];
+    }});
+  }
+  if (typeof Reveal !== 'undefined') {
+    if (Reveal.isReady()) setup(); else Reveal.on('ready', setup);
+  } else document.addEventListener('DOMContentLoaded', () => Reveal.on('ready', setup));
+})();
+</script>

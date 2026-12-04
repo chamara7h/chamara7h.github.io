@@ -1,0 +1,28 @@
+---
+title: "Forecasting research and teaching session"
+description: "Teaching and research sessions at the University of Bristol"
+author: "Harsha Halgamuwe Hewage"
+date: "2026-12-07"
+image: "teaching/assets/intro-one.svg"
+categories: [Forecasting, Foundation Models, Public Health]
+---
+
+```{=html}
+<section class="hero-section">
+  <h1 class="title">Forecasting research and teaching session</h1>
+  <p class="description">University of Bristol · 1 December 2026</p>
+  <div class="cta-buttons">
+    <a class="btn-custom btn-primary" href="teaching/teaching.html" target="_blank" rel="noopener">Teaching session</a>
+    <a class="btn-custom btn-primary" href="research/research.html" target="_blank" rel="noopener">Research session</a>
+  </div>
+</section>
+
+<div class="content-section">
+  <h2>Learning from other time series</h2>
+  <p>How many passengers should an airline expect next year? We use monthly passenger counts to introduce time series foundation models and explore transfer learning. We take a model trained on other time series, use it to forecast passenger demand, and compare its forecast with what happened.</p>
+
+  <h2>Estimating demand when clinics run out of stock</h2>
+  <p>When a clinic runs out of contraceptives, its records show how much it dispensed. How much did people need? Our research uses data from family planning clinics in Côte d’Ivoire to study how accounting for stockouts and service interruptions changes demand forecasts and replenishment decisions.</p>
+  <p><a href="https://doi.org/10.1177/10591478261511731">Read the paper in <em>Production and Operations Management</em></a></p>
+</div>
+```

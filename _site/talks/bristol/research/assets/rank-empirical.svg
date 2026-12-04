@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 408" role="img" font-family="Inter,Arial,sans-serif">
+<title>Empirical mean ranks for 16 point forecasts, with 95% Nemenyi comparison intervals</title>
+<desc>4092 matched uncensored facility-product months from 450 series. Ranked by mean relative error within each series.</desc>
+<rect x="309.16" y="10" width="28.27" height="341" fill="#e3edf5"/>
+<line x1="247.00" y1="10.00" x2="247.00" y2="351.00" stroke="#e2e5e8" stroke-width="1"/>
+<text x="247.00" y="374.00" fill="#212b49" text-anchor="middle" font-size="17" font-weight="400">2</text>
+<line x1="299.00" y1="10.00" x2="299.00" y2="351.00" stroke="#e2e5e8" stroke-width="1"/>
+<text x="299.00" y="374.00" fill="#212b49" text-anchor="middle" font-size="17" font-weight="400">4</text>
+<line x1="351.00" y1="10.00" x2="351.00" y2="351.00" stroke="#e2e5e8" stroke-width="1"/>
+<text x="351.00" y="374.00" fill="#212b49" text-anchor="middle" font-size="17" font-weight="400">6</text>
+<line x1="403.00" y1="10.00" x2="403.00" y2="351.00" stroke="#e2e5e8" stroke-width="1"/>
+<text x="403.00" y="374.00" fill="#212b49" text-anchor="middle" font-size="17" font-weight="400">8</text>
+<line x1="455.00" y1="10.00" x2="455.00" y2="351.00" stroke="#e2e5e8" stroke-width="1"/>
+<text x="455.00" y="374.00" fill="#212b49" text-anchor="middle" font-size="17" font-weight="400">10</text>
+<line x1="507.00" y1="10.00" x2="507.00" y2="351.00" stroke="#e2e5e8" stroke-width="1"/>
+<text x="507.00" y="374.00" fill="#212b49" text-anchor="middle" font-size="17" font-weight="400">12</text>
+<text x="1.00" y="26.00" fill="#285e91" text-anchor="start" font-size="16.5" font-weight="700">TCKF</text>
+<line x1="309.16" y1="21.00" x2="337.43" y2="21.00" stroke="#285e91" stroke-width="2"/>
+<circle cx="323.30" cy="21.00" r="5" fill="#285e91"/>
+<text x="342.43" y="25.00" fill="#285e91" text-anchor="start" font-size="15" font-weight="700">4.93</text>
+<text x="1.00" y="47.40" fill="#586777" text-anchor="start" font-size="16.5" font-weight="400">ETS</text>
+<line x1="365.61" y1="42.40" x2="393.88" y2="42.40" stroke="#586777" stroke-width="2"/>
+<circle cx="379.74" cy="42.40" r="3.5" fill="#586777"/>
+<text x="1.00" y="68.80" fill="#586777" text-anchor="start" font-size="16.5" font-weight="400">Censored Mean</text>
+<line x1="375.20" y1="63.80" x2="403.47" y2="63.80" stroke="#586777" stroke-width="2"/>
+<circle cx="389.34" cy="63.80" r="3.5" fill="#586777"/>
+<text x="1.00" y="90.20" fill="#ad441d" text-anchor="start" font-size="16.5" font-weight="700">System-generated</text>
+<line x1="376.50" y1="85.20" x2="404.77" y2="85.20" stroke="#ad441d" stroke-width="2"/>
+<path d="M 390.64 80.20 l 5 9 h -10 z" fill="#ad441d"/>
+<text x="409.77" y="89.20" fill="#ad441d" text-anchor="start" font-size="15" font-weight="700">7.52</text>
+<text x="1.00" y="111.60" fill="#586777" text-anchor="start" font-size="16.5" font-weight="400">SBA</text>
+<line x1="378.52" y1="106.60" x2="406.79" y2="106.60" stroke="#586777" stroke-width="2"/>
+<circle cx="392.66" cy="106.60" r="3.5" fill="#586777"/>
+<text x="1.00" y="133.00" fill="#586777" text-anchor="start" font-size="16.5" font-weight="400">Mean</text>
+<line x1="380.05" y1="128.00" x2="408.33" y2="128.00" stroke="#586777" stroke-width="2"/>
+<circle cx="394.19" cy="128.00" r="3.5" fill="#586777"/>
+<text x="1.00" y="154.40" fill="#586777" text-anchor="start" font-size="16.5" font-weight="400">TimeGPT</text>
+<line x1="385.95" y1="149.40" x2="414.22" y2="149.40" stroke="#586777" stroke-width="2"/>
+<circle cx="400.08" cy="149.40" r="3.5" fill="#586777"/>
+<text x="1.00" y="175.80" fill="#586777" text-anchor="start" font-size="16.5" font-weight="400">Censored ARIMA</text>
+<line x1="399.09" y1="170.80" x2="427.36" y2="170.80" stroke="#586777" stroke-width="2"/>
+<circle cx="413.23" cy="170.80" r="3.5" fill="#586777"/>
+<text x="1.00" y="197.20" fill="#586777" text-anchor="start" font-size="16.5" font-weight="400">Censored TimeGPT</text>
+<line x1="399.67" y1="192.20" x2="427.94" y2="192.20" stroke="#586777" stroke-width="2"/>
+<circle cx="413.80" cy="192.20" r="3.5" fill="#586777"/>
+<text x="1.00" y="218.60" fill="#586777" text-anchor="start" font-size="16.5" font-weight="400">ARIMA</text>
+<line x1="404.93" y1="213.60" x2="433.20" y2="213.60" stroke="#586777" stroke-width="2"/>
+<circle cx="419.06" cy="213.60" r="3.5" fill="#586777"/>
+<text x="1.00" y="240.00" fill="#586777" text-anchor="start" font-size="16.5" font-weight="400">Censored LightGBM</text>
+<line x1="415.44" y1="235.00" x2="443.71" y2="235.00" stroke="#586777" stroke-width="2"/>
+<circle cx="429.58" cy="235.00" r="3.5" fill="#586777"/>
+<text x="1.00" y="261.40" fill="#586777" text-anchor="start" font-size="16.5" font-weight="400">LightGBM</text>
+<line x1="418.01" y1="256.40" x2="446.29" y2="256.40" stroke="#586777" stroke-width="2"/>
+<circle cx="432.15" cy="256.40" r="3.5" fill="#586777"/>
+<text x="1.00" y="282.80" fill="#586777" text-anchor="start" font-size="16.5" font-weight="400">Naive</text>
+<line x1="442.37" y1="277.80" x2="470.64" y2="277.80" stroke="#586777" stroke-width="2"/>
+<circle cx="456.50" cy="277.80" r="3.5" fill="#586777"/>
+<text x="1.00" y="304.20" fill="#586777" text-anchor="start" font-size="16.5" font-weight="400">Linear Regression</text>
+<line x1="459.06" y1="299.20" x2="487.34" y2="299.20" stroke="#586777" stroke-width="2"/>
+<circle cx="473.20" cy="299.20" r="3.5" fill="#586777"/>
+<text x="1.00" y="325.60" fill="#586777" text-anchor="start" font-size="16.5" font-weight="400">Censored Linear Regression</text>
+<line x1="459.61" y1="320.60" x2="487.89" y2="320.60" stroke="#586777" stroke-width="2"/>
+<circle cx="473.75" cy="320.60" r="3.5" fill="#586777"/>
+<text x="1.00" y="347.00" fill="#795083" text-anchor="start" font-size="16.5" font-weight="700">Demand planner</text>
+<line x1="460.65" y1="342.00" x2="488.93" y2="342.00" stroke="#795083" stroke-width="2"/>
+<path d="M 474.79 337.00 l 5 5 -5 5 -5 -5 z" fill="#795083"/>
+<text x="493.93" y="346.00" fill="#795083" text-anchor="start" font-size="15" font-weight="700">10.76</text>
+<text x="377.00" y="403.00" fill="#212b49" text-anchor="middle" font-size="18" font-weight="400">Mean rank</text>
+</svg>

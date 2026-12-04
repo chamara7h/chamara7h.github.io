@@ -1,0 +1,213 @@
+---
+pagetitle: "Introduction to Time Series Forecasting Using Foundational Models"
+author: Harsha Halgamuwe Hewage
+lang: en-GB
+format:
+  revealjs:
+    theme: theme-base.scss
+    css: lesson.css
+    width: 1280
+    height: 720
+    margin: 0.03
+    center: false
+    slide-level: 2
+    embed-resources: true
+    slide-number: c/t
+    transition: none
+    background-transition: none
+    html-math-method: mathml
+    auto-stretch: false
+    code-line-numbers: false
+    pdf-separate-fragments: false
+    controls: false
+    code-copy: false
+    highlight-style: tango
+    menu: false
+    progress: false
+    include-after-body: workshop-tools.html
+---
+
+## {.cover-slide #cover background-image="assets/cover.png" background-size="cover"}
+
+```{=html}
+<div class="cover-header">Forecasting: Teaching session</div>
+<div class="cover-content">
+<h1>Introduction to Time Series Forecasting<br><span>Using Foundational Models</span></h1>
+<p>Harsha Halgamuwe Hewage</p>
+<p>07 Dec 2026</p>
+</div>
+```
+
+## Learning objectives {#outline}
+
+<div class="agenda">
+<p><span>01</span> Define a forecast and identify the frequency and horizon in a monthly example.</p>
+<p><span>02</span> Distinguish local, global and foundation models by how they learn from data.</p>
+<p><span>03</span> Use a global model and a pretrained model to forecast passenger demand.</p>
+</div>
+
+## Assumptions {#assumptions visibility="hidden"}
+
+
+## What is a forecast? {#definition}
+
+It’s December 1959. You plan flights for an airline. How many passengers should you expect each month next year?
+
+```{=html}
+<div class="figure-stack">
+<div><img class="demo-chart" src="assets/intro-history.svg" alt="Observed monthly passengers through 1959 with 1960 left blank."><p>The line ends in December. You have to set the schedule before you know how many people will fly.</p></div>
+<div class="fragment" data-fragment-index="1"><img class="demo-chart" src="assets/intro-one.svg" alt="One possible path simulated for 1960."><p>A forecast uses what we know today to estimate future passenger numbers. Here’s one way 1960 could turn out.</p></div>
+</div>
+```
+
+## What makes it a time series? {#features}
+
+Each point shows the passenger count for one month. The **time index** tells us which month it belongs to.
+
+~~~{=html}
+<div class="figure-stack">
+<img class="feature-plot" src="assets/feature-index.svg" alt="The January 1955 point marks one observation on the time index.">
+<img class="feature-plot fragment" data-fragment-index="1" src="assets/feature-frequency.svg" alt="Target: monthly airline passengers. Frequency: one count per month.">
+<img class="feature-plot fragment" data-fragment-index="2" src="assets/feature-trend.svg" alt="Annual averages rise over time.">
+<img class="feature-plot fragment" data-fragment-index="3" src="assets/feature-seasonality.svg" alt="Summer peaks recur each year.">
+<img class="feature-plot fragment" data-fragment-index="4" src="assets/feature-horizon.svg" alt="The shaded region marks the twelve forecast months in 1960.">
+</div>
+~~~
+
+<p class="horizon-prompt fragment" data-fragment-index="4">The airline needs a forecast for each of the 12 shaded months.</p>
+
+## Local, global and foundation models {#pretraining}
+
+~~~{=html}
+<div class="model-row"><img class="learning-rows" src="diagrams/learning-local.svg" alt="Local: fit a separate model to each route."></div>
+<div class="model-row fragment" data-fragment-index="1"><img class="learning-foundation" src="diagrams/learning-global.svg" alt="Global: fit one shared model across all three routes."></div>
+<div class="model-row fragment" data-fragment-index="2"><img class="learning-foundation" src="diagrams/learning-foundation.svg" alt="Foundation: apply a model pretrained on diverse datasets to the target history."></div>
+~~~
+
+## Transfer learning {#m4}
+
+**Transfer learning** means reusing what a model learned on one task for another. Here we fit NHITS on M4 Monthly and use those weights to forecast AirPassengers.
+
+```{=html}
+<div class="transfer-pair">
+<div><h3>Source: M4 Monthly</h3><p>The competition includes monthly series from finance, industry and other domains. We fit one model across many histories.</p><img class="transfer-preview" src="assets/m4_history.svg" alt="One anonymous M4 series, M1, shown against its month index."></div>
+<div class="fragment" data-fragment-index="1"><h3>Target: AirPassengers</h3><p>We give the fitted model the airline’s monthly passenger counts through 1959 and ask it to forecast 1960.</p><img class="transfer-preview" src="assets/air_history.svg" alt="Monthly international passenger counts through 1959, with 1960 held back."></div>
+</div>
+```
+
+## Example: fitting a global model on M4 Monthly {#train .fit-slide}
+
+NHITS is a neural network. Each training window uses **60 months** to predict the **next 12**.
+
+<details class="package-fold"><summary>Python packages and training settings</summary>
+
+```python
+from neuralforecast import NeuralForecast
+from neuralforecast.models import NHITS
+
+settings = dict(
+    max_steps=2000, batch_size=32,
+    stack_types=["identity"] * 3, n_blocks=[1, 1, 1],
+    mlp_units=[[256, 256]] * 3, n_pool_kernel_size=[1, 1, 1],
+    n_freq_downsample=[12, 4, 1], scaler_type="standard",
+    random_seed=42, accelerator="cpu", logger=False,
+    enable_progress_bar=False, enable_checkpointing=False,
+)
+```
+
+</details>
+
+```python
+horizon = 12
+net = NHITS(
+    h=horizon, input_size=5 * horizon, **settings
+)
+model = NeuralForecast(models=[net], freq="MS")
+model.fit(df=m4_train)
+```
+
+## Forecast AirPassengers with the fitted model {#transfer}
+
+```python
+# Keep the series ID, month and observed count through December 1959
+air_history = air.loc[air["ds"] < "1960-01-01", ["unique_id", "ds", "y"]]
+
+# NHITS uses the 12-month horizon set during fitting
+passenger_forecast = model.predict(df=air_history)
+```
+
+```{=html}
+<div class="figure-stack">
+<div><img class="demo-chart" src="assets/nhits_air.svg" alt="NHITS forecasts the next twelve months from the passenger history."><p>The orange line is the forecast made using observations through December 1959.</p></div>
+<div class="fragment" data-fragment-index="1"><img class="demo-chart" src="assets/nhits_air_actual.svg" alt="NHITS forecasts and the dashed teal line of observed 1960 passenger counts."><p>August 1960: about <strong>517,000 forecast</strong> and <strong>606,000 observed</strong>. The dashed line shows what happened.</p></div>
+</div>
+```
+
+## Why use a foundation model? {#benefits}
+
+::: {.incremental}
+
+- **Ease of use.** Load a trained model and give it the history of the series you want to forecast.
+- **Less training time and computing effort.** The developers have already run pretraining. We only run prediction for this task.
+- **A starting point for short histories.** Patterns learned elsewhere may help a new route. Check its forecasts against a simple benchmark.
+
+:::
+
+::: {.fragment}
+Examples include **Chronos-2**, **TimeGPT** and **TimesFM**. We’ll use Chronos-2 for the airline example.
+:::
+
+## Example: using Chronos-2 to make a forecast {#calls .fit-slide}
+
+```python
+from chronos import BaseChronosPipeline
+
+chronos = BaseChronosPipeline.from_pretrained("amazon/chronos-2")
+horizon = 12
+
+def forecast(history):
+    raw = chronos.predict_df(
+        history, prediction_length=horizon, quantile_levels=[0.5],
+        id_column="unique_id", timestamp_column="ds", target="y",
+    )
+    return raw[["ds", "0.5"]].rename(columns={"0.5": "forecast"})
+```
+
+Load the model once. The function asks it to forecast **12 future months** from the history we pass in.
+
+## One pretrained model, two forecasts {#two-forecasts}
+
+```python
+m4_forecast = forecast(m4_history)
+air_forecast = forecast(air_history)
+```
+
+```{=html}
+<div class="plots"><div class="fragment" data-fragment-index="1"><h3>M4 Monthly – series M1</h3><div class="figure-stack"><img class="pair-chart" src="assets/chronos_m4.svg" alt="Twelve forecast months beyond the cutoff for M4 Monthly – series M1"><img class="pair-chart fragment" data-fragment-index="3" src="assets/chronos_m4_actual.svg" alt="The forecast with the later observed values overlaid as a dashed teal line."></div></div><div class="fragment" data-fragment-index="2"><h3>AirPassengers – 1960</h3><div class="figure-stack"><img class="pair-chart" src="assets/chronos_air.svg" alt="Twelve forecast months beyond the cutoff for AirPassengers – 1960"><img class="pair-chart fragment" data-fragment-index="3" src="assets/chronos_air_actual.svg" alt="The forecast with the later observed values overlaid as a dashed teal line."></div></div></div>
+```
+
+<div class="forecast-legend fragment" data-fragment-index="1" role="group" aria-label="Legend for both forecasts">
+<span><i class="history-line"></i>History</span>
+<span><i class="forecast-line"></i>Median forecast</span>
+<span class="fragment" data-fragment-index="3"><i class="actual-line"></i>Actual</span>
+</div>
+
+## Your turn {#quiz}
+
+**Which statement describes how we used Chronos-2 to forecast airline passengers?** You have 10 seconds to choose A, B or C.
+
+<div class="activity-time" data-seconds="10">10 seconds</div>
+
+```{=html}
+<div class="quiz-choices"><p><span class="choice-letter">A.</span> The model can forecast these counts without the passenger history.</p><p><span class="choice-letter">B.<span class="fragment answer-ring" data-fragment-index="1" role="img" aria-label="Correct answer"></span></span> It uses the passenger history and keeps its pretrained weights fixed.</p><p><span class="choice-letter">C.</span> It fits all its weights to the passenger history we supply.</p></div><div class="fragment final-lessons" data-fragment-index="2"><h3>Key takeaways</h3><ul><li>A forecast estimates what might happen over a chosen horizon using information available today.</li><li>A time series records a quantity in time order. Here we have one passenger count per month.</li><li>A local model learns from one series. A global model learns across series. We used a foundation model pretrained on many datasets and gave it a new history.</li></ul></div>
+```
+
+## Appendix: how does Chronos-2 work? {#attention}
+
+Chronos-2 uses a **transformer**. It groups observations into short blocks and uses **attention** to give relevant information more weight.
+
+<img class="attention-figure" src="diagrams/attention.svg" alt="Past observations become blocks. A transformer encoder uses time attention across blocks and, for grouped inputs, group attention across series. The forecast head produces future quantiles.">
+
+- **Time attention** compares blocks from different times within a series.
+- **Group attention** shares information across related series supplied together.
+
