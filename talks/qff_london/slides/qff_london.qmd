@@ -796,8 +796,7 @@ df_tidy_inv <- num_ex_metrics |>
   ) |>
   select(-c(store, product))
 
-# 1) Define a 2×3 layout: 1 and 2 in row 1, a blank in (1,3); 
-#    then 3,4,5 in row 2.
+# 1) Define a 2×2 layout for the four plots.
 
 lm <- matrix(c(
   1, 2,
@@ -810,9 +809,6 @@ layout(lm, widths = c(1,1), heights = c(1,1))
 # 3) Plot margins & font
 par(mar = c(2, 2, 1, 1), oma = c(0, 0, 0, 0), family = "Assistant", cex = 1.5)
 
-
-# Top‐right: blank
-# plot.new()
 
 p1 <- nemenyi(df_tidy_mase,
        conf.level = 0.95,
