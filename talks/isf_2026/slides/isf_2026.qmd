@@ -1266,7 +1266,7 @@ Test how these methods work inside LMIS, DHIS2, CHAP, or other routine planning 
 #| echo: false
 #| label: fig-isf-nemenyi-rmsse-country-h3
 #| fig-width: 16
-#| fig-height: 7.5
+#| fig-height: 10
 #| fig-cap: 'Country-level Multiple Comparisons with the Best (MCB) test results for RMSSE at forecast horizon 3.'
 
 library(tidyverse)
@@ -1307,7 +1307,8 @@ make_nemenyi_rmsse_country <- function(data, country_name, h = 3) {
 
 country_order <- c("Côte d'Ivoire", "Lao PDR", "Pakistan")
 
-par(mfrow = c(1, 3), mar = c(3, 2, 3, 1), oma = c(0, 0, 0, 0))
+layout(matrix(c(1, 2, 3, 0), nrow = 2, byrow = TRUE))
+par(mar = c(3, 2, 3, 1), oma = c(0, 0, 0, 0))
 
 for (ctry in country_order) {
   country_data <- make_nemenyi_rmsse_country(rmsse_fp_country_tidy, ctry, h = 3)
@@ -1326,7 +1327,7 @@ for (ctry in country_order) {
 #| echo: false
 #| label: fig-isf-nemenyi-spin-country-h3
 #| fig-width: 16
-#| fig-height: 7.5
+#| fig-height: 10
 #| fig-cap: 'Country-level Multiple Comparisons with the Best (MCB) test results for sPIN at forecast horizon 3.'
 
 library(tidyverse)
@@ -1362,7 +1363,8 @@ make_nemenyi_spin_country <- function(data, country_name, h = 3) {
 
 country_order <- c("Côte d'Ivoire", "Lao PDR", "Pakistan")
 
-par(mfrow = c(1, 3), mar = c(3, 2, 3, 1), oma = c(0, 0, 0, 0))
+layout(matrix(c(1, 2, 3, 0), nrow = 2, byrow = TRUE))
+par(mar = c(3, 2, 3, 1), oma = c(0, 0, 0, 0))
 
 for (ctry in country_order) {
   country_data <- make_nemenyi_spin_country(spin_fp_country_tidy, ctry, h = 3)
