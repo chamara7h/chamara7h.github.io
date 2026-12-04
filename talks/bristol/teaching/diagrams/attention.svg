@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 265" role="img" aria-labelledby="t d">
+<title id="t">Two directions of attention in the Chronos-2 encoder</title>
+<desc id="d">Blocks of past values run along each row. Time attention connects earlier and later blocks in one series. Group attention can connect series supplied as a group at the same position. A forecast head maps encoded blocks to future quantiles.</desc>
+<defs>
+ <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0l9 5-9 5z" fill="#2A6083"/></marker>
+ <g id="a"><rect width="106" height="48" rx="2" fill="#edf2f5"/><path d="M10 33L23 25 37 29 50 15 62 24 76 12 94 18" fill="none" stroke="#212b49" stroke-width="3"/></g>
+ <g id="b"><rect width="106" height="48" rx="2" fill="#edf2f5"/><path d="M10 29L23 35 37 20 50 28 62 17 76 22 94 11" fill="none" stroke="#212b49" stroke-width="3"/></g>
+ <style>text{font:23px Inter,Arial,sans-serif;fill:#212b49}.label{font-weight:600}.arr{fill:none;stroke:#2a6083;stroke-width:3;marker-end:url(#tip)}.both{marker-start:url(#tip)}</style>
+</defs>
+<text class="label" x="300" y="31">Time attention</text>
+<path class="arr both" d="M217 88 Q357 12 524 87"/>
+<text x="12" y="126">Route A</text><text x="12" y="223">Route B</text>
+<use href="#a" x="156" y="96"/><use href="#b" x="303" y="96"/><use href="#a" x="450" y="96"/>
+<use href="#b" x="156" y="193"/><use href="#a" x="303" y="193"/><use href="#b" x="450" y="193"/>
+<path class="arr both" d="M505 150v38"/>
+<text class="label" x="528" y="178">Group attention</text>
+<path class="arr" d="M734 151h82"/>
+<rect x="832" y="95" width="310" height="112" rx="2" fill="#fff" stroke="#212b49" stroke-width="2"/>
+<text x="987" y="141" text-anchor="middle" class="label">Forecast head</text>
+<text x="987" y="180" text-anchor="middle">Future quantiles</text>
+</svg>
