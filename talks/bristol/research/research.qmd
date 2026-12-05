@@ -28,7 +28,7 @@ format:
 ##  {#cover .cover-slide background-image="assets/cover.png" background-size="100% 100%"}
 
 <div class="session-label">Forecasting: Research session</div>
-<div class="research-cover-content"><h1>Estimating censored demand<br><span>in family planning supply chains</span></h1><p class="paper-subtitle">Forecast accuracy, inventory implications, and public health outcomes</p><p class="presenter">Harsha Halgamuwe Hewage</p><p class="coauthors">Joint work with Bahman Rostami-Tabar, Aris Syntetos, Federico Liberatore and Glenn R. Milano</p><p class="presentation-date">1 December 2026</p></div>
+<div class="research-cover-content"><h1>Estimating censored demand<br><span>in family planning supply chains</span></h1><p class="paper-subtitle">Forecast accuracy, inventory implications, and public health outcomes</p><p class="presenter">Harsha Halgamuwe Hewage</p><p class="coauthors">Joint work with Bahman Rostami-Tabar, Aris Syntetos, Federico Liberatore and Glenn R. Milano</p><p class="presentation-date">07 December 2026</p></div>
 
 ##  {#headlines .news-slide}
 
