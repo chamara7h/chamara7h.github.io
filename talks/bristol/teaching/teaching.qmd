@@ -49,18 +49,7 @@ format:
 ## Assumptions {#assumptions visibility="hidden"}
 
 
-## What is a forecast? {#definition}
-
-It’s December 1959. You plan flights for an airline. How many passengers should you expect each month next year?
-
-```{=html}
-<div class="figure-stack">
-<div><img class="demo-chart" src="assets/intro-history.svg" alt="Observed monthly passengers through 1959 with 1960 left blank."><p>The line ends in December. You have to set the schedule before you know how many people will fly.</p></div>
-<div class="fragment" data-fragment-index="1"><img class="demo-chart" src="assets/intro-one.svg" alt="One possible path simulated for 1960."><p>A forecast uses what we know today to estimate future passenger numbers. Here’s one way 1960 could turn out.</p></div>
-</div>
-```
-
-## What makes it a time series? {#features}
+## What makes a time series? {#features}
 
 Each point shows the passenger count for one month. The **time index** tells us which month it belongs to.
 
@@ -75,6 +64,17 @@ Each point shows the passenger count for one month. The **time index** tells us 
 ~~~
 
 <p class="horizon-prompt fragment" data-fragment-index="4">The airline needs a forecast for each of the 12 shaded months.</p>
+
+## What is a forecast? {#definition}
+
+It’s December 1959. You plan flights for an airline. How many passengers should you expect each month next year?
+
+```{=html}
+<div class="figure-stack">
+<div><img class="demo-chart" src="assets/intro-history.svg" alt="Observed monthly passengers through 1959 with 1960 left blank."><p>The line ends in December. You have to set the schedule before you know how many people will fly.</p></div>
+<div class="fragment" data-fragment-index="1"><img class="demo-chart" src="assets/intro-one.svg" alt="One possible path simulated for 1960."><p>A forecast uses what we know today to estimate future passenger numbers. Here’s one way 1960 could turn out.</p></div>
+</div>
+```
 
 ## Local, global and foundation models {#pretraining}
 
