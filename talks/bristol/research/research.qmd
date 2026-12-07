@@ -160,7 +160,7 @@ Bangladesh: [Malay Mail / AFP, 13 May 2026](https://www.malaymail.com/news/world
 
 ~~~{=html}
 <ol class="programme-rows pilot-steps">
-<li><h3>Meet colleagues</h3><p>Start in <strong>Technology and Operations</strong>. Join conversations in the School’s supply chain and public services research groups.</p></li>
+<li><h3>Meet colleagues</h3><p>Start in <strong>Technology and Operations/ Interdisciplinary Perspectives for Supply Chain Management research group</strong>. Join conversations in the School’s supply chain and public services research groups.</p></li>
 <li class="fragment" data-fragment-index="0"><h3>Bring planners into the discussion</h3><p>Reconnect with <strong>EPSS, JSI and Oslo’s HISP Centre</strong>. Build on our team’s joint first place in the <strong>Bristol NHS forecasting contest</strong>.</p></li>
 <li class="fragment" data-fragment-index="1"><h3>Design one pilot together</h3><p>Choose one recurring decision. Agree what evidence to collect and what improvement would look like to the people making it.</p></li>
 </ol>
@@ -179,33 +179,33 @@ Bangladesh: [Malay Mail / AFP, 13 May 2026](https://www.malaymail.com/news/world
 <th scope="col" class="fragment" data-fragment-index="1">Year 5</th>
 </tr></thead>
 <tbody>
-<tr><th scope="row">Milestone</th>
-<td>Design the pilot</td>
-<td class="fragment" data-fragment-index="0">Study planner judgement</td>
-<td class="fragment" data-fragment-index="0">Follow the orders</td>
-<td class="fragment" data-fragment-index="1">Test a second setting</td>
-<td class="fragment" data-fragment-index="1">Share what works</td>
-</tr>
 <tr><th scope="row">Research</th>
-<td>Measure forecast uncertainty after stockouts.</td>
-<td class="fragment" data-fragment-index="0">Compare orders made with a forecast alone and with AI assistance.</td>
-<td class="fragment" data-fragment-index="0">Track adjustments, stock held and shortages across clinics.</td>
-<td class="fragment" data-fragment-index="1">Explore a retail comparison through Tesco contacts, focusing on availability and waste.</td>
-<td class="fragment" data-fragment-index="1">Compare findings across settings and document changes in practice.</td>
+<td>Uncertainty modelling and initial pilot studies.</td>
+<td class="fragment" data-fragment-index="0">Behavioural experiments on human–AI forecasting and decision making.</td>
+<td class="fragment" data-fragment-index="0">Sequential decision making and inventory outcomes.</td>
+<td class="fragment" data-fragment-index="1">Cross-sector evaluation in healthcare and retail.</td>
+<td class="fragment" data-fragment-index="1">Develop an integrated framework for forecast evaluation.</td>
 </tr>
-<tr><th scope="row">Students and partners</th>
-<td>Define an MSc project with health supply planners.</td>
-<td class="fragment" data-fragment-index="0">Develop a PhD proposal with a candidate, co-supervisor and partner.</td>
-<td class="fragment" data-fragment-index="0">Support the doctoral researcher’s study of when local knowledge improves an order.</td>
-<td class="fragment" data-fragment-index="1">Design the comparison with a UK retail planning team.</td>
-<td class="fragment" data-fragment-index="1">Share doctoral findings and run practitioner training.</td>
+<tr><th scope="row">Publications</th>
+<td>Progress existing doctoral research towards publication.</td>
+<td class="fragment" data-fragment-index="0">Methodological and behavioural forecasting studies.</td>
+<td class="fragment" data-fragment-index="0">Joint empirical and methodological papers.</td>
+<td class="fragment" data-fragment-index="1">Comparative research across sectors.</td>
+<td class="fragment" data-fragment-index="1">Publish consolidated findings and impact evidence.</td>
 </tr>
-<tr><th scope="row">Funding and outputs</th>
+<tr><th scope="row">Funding</th>
 <td>Explore Bristol Digital Futures Institute seed funding.</td>
-<td class="fragment" data-fragment-index="0">Develop an ESRC Grow Award bid and a South West Doctoral Training Partnership studentship application.</td>
-<td class="fragment" data-fragment-index="0">Partner field study and joint paper.</td>
+<td class="fragment" data-fragment-index="0">ESRC Grow Award and South West Doctoral Training Partnership applications.</td>
+<td class="fragment" data-fragment-index="0">Develop collaborative research funding applications.</td>
 <td class="fragment" data-fragment-index="1">Explore an Innovate UK Knowledge Transfer Partnership.</td>
-<td class="fragment" data-fragment-index="1">Cross-setting paper and open evaluation tools.</td>
+<td class="fragment" data-fragment-index="1">Develop larger interdisciplinary funding bids.</td>
+</tr>
+<tr><th scope="row">Supervision and engagement</th>
+<td>MSc projects and internal research collaborations.</td>
+<td class="fragment" data-fragment-index="0">PhD recruitment, co-supervision and practitioner engagement.</td>
+<td class="fragment" data-fragment-index="0">Doctoral research and collaborative fieldwork.</td>
+<td class="fragment" data-fragment-index="1">Develop industry partnerships and applied research projects.</td>
+<td class="fragment" data-fragment-index="1">Practitioner training, open research tools and REF impact development.</td>
 </tr>
 </tbody>
 </table>
