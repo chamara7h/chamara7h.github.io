@@ -2,6 +2,7 @@ project:
   type: website
   resources:
     - assets/
+    - wedding/
 
 website:
   title: "Home"
