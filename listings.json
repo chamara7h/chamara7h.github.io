@@ -6,6 +6,13 @@
     ]
   },
   {
+    "listing": "/projects/publications/index.html",
+    "items": [
+      "/projects/publications/second-post/index.html",
+      "/projects/publications/first-post/index.html"
+    ]
+  },
+  {
     "listing": "/talks/index.html",
     "items": [
       "/talks/bristol/index.html",
@@ -31,13 +38,6 @@
       "/lab/epss_training/index.html",
       "/lab/energy_score/index.html",
       "/lab/intro_python/index.html"
-    ]
-  },
-  {
-    "listing": "/projects/publications/index.html",
-    "items": [
-      "/projects/publications/second-post/index.html",
-      "/projects/publications/first-post/index.html"
     ]
   }
 ]

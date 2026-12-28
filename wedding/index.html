@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#eef1e7">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src https://harsha-hasini-invite.soft-snow-9613.chatgpt.site; base-uri 'none'; form-action 'none'">
+  <title>Harsha &amp; Hasini · Wedding invitation</title>
+  <style>
+    html,body { height:100%; margin:0; background:#f5f5ed; color:#34492f }
+    body { display:grid; place-items:center; text-align:center; font:1.1rem/1.6 Georgia,serif }
+    main { padding:2rem; max-width:20rem }
+    h1 { font-size:2rem; font-weight:normal; font-style:italic }
+    iframe { position:fixed; inset:0; border:0; width:100%; height:100%; background:#f5f5ed }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Harsha &amp; Hasini</h1>
+    <p>Please open the full invitation link we sent you.</p>
+    <noscript>Please enable JavaScript to view the invitation.</noscript>
+  </main>
+  <script>
+    // The personal code stays in the fragment so it isn't sent to GitHub Pages.
+    function openInvitation() {
+      const code = location.hash.slice(1);
+      const message = document.querySelector('main');
+      document.querySelector('iframe')?.remove();
+      message.hidden = false;
+      if (!/^[A-Za-z0-9_-]{21}[AQgw]$/.test(code)) return;
+      const bytes = atob(code.replace(/-/g, '+').replace(/_/g, '/') + '==');
+      const key = Array.from(bytes, c => c.charCodeAt(0).toString(16).padStart(2, '0')).join('');
+      const card = document.createElement('iframe');
+      card.title = 'Wedding invitation and RSVP';
+      card.referrerPolicy = 'no-referrer';
+      card.src = 'https://harsha-hasini-invite.soft-snow-9613.chatgpt.site/i/' + key;
+      message.hidden = true;
+      document.body.append(card);
+    }
+    openInvitation();
+    window.addEventListener('hashchange', openInvitation);
+  </script>
+</body>
+</html>
